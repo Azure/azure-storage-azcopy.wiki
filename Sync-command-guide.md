@@ -14,8 +14,10 @@ Please run `./azcopy sync --help` to see the examples.
 ## Caveats
 - The command syntax has been significantly simplified in 10.0.8:
   - Source and destination pairs can be:
-    - file <-> blob
-    - local dir <-> blob container/virtual dir
+    1. file <-> blob
+    2. local dir <-> blob container/virtual dir
+  - Note: dir <-> dir sync, the command **compares the contents of the source and destination directories**. If the same pair was given to the `copy` command instead, the source dir would be put under the destination dir.
+  - Recursive flag is by default on, since that's the most common scenario for sync.
   - Include/exclude patterns are for the file names only
     - Ex: for a given file /Users/foo/bar/file_name.txt, any given pattern (include or exclude) would only match to the file name ("file_name.txt") part of the path. Please refer to the examples for illustration.
 - It should be noted that for the sync command to work properly, the machine from which it runs should have a reasonably **accurate system clock**, since last modified times are critical in determining whether a file should be transferred. If there is a significant clock skew, the user is advised to not modify the destination too closely to running a sync command.
