@@ -20,3 +20,6 @@ Please run `./azcopy sync --help` to see the examples.
     - Ex: for a given file /Users/foo/bar/file_name.txt, any given pattern (include or exclude) would only match to the file name ("file_name.txt") part of the path. Please refer to the examples for illustration.
 - It should be noted that for the sync command to work properly, the machine from which it runs should have a reasonably **accurate system clock**, since last modified times are critical in determining whether a file should be transferred. If there is a significant clock skew, the user is advised to not modify the destination too closely to running a sync command.
 
+## Features to come
+- Support for symbolic links when uploading, which will enable users to upload data from SMB shares too
+- Support for more source/destination pairs
