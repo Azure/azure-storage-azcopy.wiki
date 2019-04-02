@@ -1,1 +1,0 @@
-- [Estimating cost of data ingress/egress](https://github.com/Azure/azure-storage-azcopy/wiki/Estimating-cost-of-data-transfers)
