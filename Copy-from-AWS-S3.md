@@ -145,7 +145,9 @@ b. Try setting a higher number of connections using the environment variable “
 
 # Limitations
 a. For AWS S3 to Azure Blob copy, S3 Versioning is not currently supported, i.e. only the latest version will be copied – previous versions will be skipped.
+
 b. Storage class of your S3 objects will not be copied/mapped to Blob tier. Your data will be copied with your Storage account’s default settings.
+
 c. AWS Account Access Keys. i.e. Access key ID and Secret access key is the only supported authentication option for AWS S3 
 
 
