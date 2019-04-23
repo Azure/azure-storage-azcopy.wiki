@@ -29,6 +29,7 @@ Never displays in the first 30 seconds of a job.  Only displays after first 30 s
 
 After first 30 seconds of job it displays in the following case:
 1.	If the job includes at least one page blob and the Storage Service is limiting the transfer rate for that page blob.  As at April 2019, all page blobs have per-blob throughput limits, and in many cases those limits are much stricter than the overall throughput limit on the storage account.  If those limits are affecting the transfer of any file in the job, this message will be displayed.  
+
     1. Suggested support response
         * Explain the situation to the customer
         * If you want to see the decisions that AzCopy is making, about speed, search the log file for “Page Blob”. This will show you two types of log lines: lines where Service returned a 503 status (telling us to slow down), and lines that report the speed that AzCopy has chosen as a result of the 503s.  AzCopy chooses a separate speed for each page blob, based on the 503s for that particular blob.  The speed will drop after a burst of 503 messages, climb back towards its last-known-best speed, linger there for a while, then probe upwards to see if it can go any faster.
