@@ -1,19 +1,20 @@
-Here’s when AzCopy v10 will display messages saying ‘Disk may be limiting speed’ or ‘Service may be limiting speed’.  This description is as at version 10.0.9, the release candidate.  This wiki covers the on-screen messages. See final heading below for how to get the same information out of the logs.
+Here’s when AzCopy v10 will display messages saying ‘Disk may be limiting speed’ or ‘Service may be limiting speed’.  This description applies as of version 10.0.9, the release candidate.  This wiki covers the on-screen messages. See final heading below for how to get the same information out of the logs.
 # Disk may be limiting speed
 
 Never displays in the first 30 seconds of a job.  Only displays after first 30 seconds, since we want things to stabilize before we consider displaying this message.
 
 After first 30 seconds of job it displays in the following cases:
 
-1.	If data is moving over the network faster than it can be written or read to/from disk.  When uploading, we detect this by measuring the queue of file chunks that have been read from disk, but not yet sent out over the network.  If that queue is full, it means disk is faster than network (so no message is displayed); but if the queue is empty, that means network is faster than disk, so we display the message.  (In practice, the queue is virtually never half full. It tends to be either full or empty).  Similar logic applies in reverse for downloading.  Suggested support response in this case:  
-a.	Explain to the customer that their speed appears to be limited by disk performance
-b.	There are currently no options in AzCopy v10 to tune disk read behavior. (Some options may be added in a future release, but in most customer situation there’s not a lot we can do. The disk speed is what it is).
-c.	For downloads, if the customer wants to test how fast the tool can go without the disk constraint, they can download to /dev/null.  In AzCopy v10, that works on both Linux and Windows, and it just throws the data away after it is received. 
-d.	For uploads, if the customer wants to test how fast the tool can go without the disk constraint, ask the product group for guidance. There is an undocumented command line option that can be used, but it takes a little work to set it up. (Which is why its not publicly documented for GA).
+1. If data is moving over the network faster than it can be written or read to/from disk.  When uploading, we detect this by measuring the queue of file chunks that have been read from disk, but not yet sent out over the network.  If that queue is full, it means disk is faster than network (so no message is displayed); but if the queue is empty, that means network is faster than disk, so we display the message.  (In practice, the queue is virtually never half full. It tends to be either full or empty).  Similar logic applies in reverse for downloading.  Suggested support response in this case: 
+
+    1. Explain to the customer that their speed appears to be limited by disk performance
+    1. There are currently no options in AzCopy v10 to tune disk read behavior. (Some options may be added in a future release, but in most customer situation there’s not a lot we can do. The disk speed is what it is).
+    1. For downloads, if the customer wants to test how fast the tool can go without the disk constraint, they can download to /dev/null.  In AzCopy v10, that works on both Linux and Windows, and it just throws the data away after it is received. 
+    1.	For uploads, if the customer wants to test how fast the tool can go without the disk constraint, ask the product group for guidance. There is an undocumented command line option that can be used, but it takes a little work to set it up. (Which is why its not publicly documented for GA).
 2.	If scanning is so slow that we can’t feed new files quickly enough to the rest of AzCopy. This can happen if there are millions of small files. It might also happen if reading from an older SAN or NAS where enumerating directory contents is very slow.  We detect it using the same queue-based method as #1.  The difference here is that AzCopy’s on-screen status line will say “scanning”. You can also tell from the logs that scanning is still happening while scanning is happening we log lines that look like this: scheduling JobID=<guid>, Part#=x, Transfer#=y,  priority=0.  Suggested support response in this case:
-a.	Explain to the customer that the cause appears to be due to the time taken to scan the file system.
-b.	Contact the product team, because if these cases are happening we need to know about that, so that we can make decisions about whether to performance tune the scanning.  Maybe one day we will speed up the scanning.
-c.	If possible, supply the log file from the customer to the product group.
+    1.	Explain to the customer that the cause appears to be due to the time taken to scan the file system.
+    1.	Contact the product team, because if these cases are happening we need to know about that, so that we can make decisions about whether to performance tune the scanning.  Maybe one day we will speed up the scanning.
+    1.	If possible, supply the log file from the customer to the product group.
 
 3.	(This last case only affects customers with unusually fast networks) If the number of files in the job is less than 10, AND the user has included --put-md5 on the command line,  and the available network bandwidth is greater than about 3 Gbps, there’s currently an error where it can say “Disk may be limiting speed” when really it’s our MD5 computations that are limiting the speed.  
 ## Suggested debugging steps in this case
@@ -58,4 +59,4 @@ The section that says “primary performance constraint is” corresponds to the
 
 ## Other
 
-supply the extracted PERF lines to the product team for analysis.
+Supply the extracted PERF lines to the product team for analysis.
