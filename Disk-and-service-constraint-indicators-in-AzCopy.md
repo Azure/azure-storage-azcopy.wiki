@@ -11,15 +11,16 @@ After first 30 seconds of job it displays in the following cases:
     1. There are currently no options in AzCopy v10 to tune disk read behavior. (Some options may be added in a future release, but in most customer situation there’s not a lot we can do. The disk speed is what it is).
     1. For downloads, if the customer wants to test how fast the tool can go without the disk constraint, they can download to /dev/null.  In AzCopy v10, that works on both Linux and Windows, and it just throws the data away after it is received. 
     1.	For uploads, if the customer wants to test how fast the tool can go without the disk constraint, ask the product group for guidance. There is an undocumented command line option that can be used, but it takes a little work to set it up. (Which is why its not publicly documented for GA).
+
 2.	If scanning is so slow that we can’t feed new files quickly enough to the rest of AzCopy. This can happen if there are millions of small files. It might also happen if reading from an older SAN or NAS where enumerating directory contents is very slow.  We detect it using the same queue-based method as #1.  The difference here is that AzCopy’s on-screen status line will say “scanning”. You can also tell from the logs that scanning is still happening while scanning is happening we log lines that look like this: scheduling JobID=<guid>, Part#=x, Transfer#=y,  priority=0.  Suggested support response in this case:
     1.	Explain to the customer that the cause appears to be due to the time taken to scan the file system.
     1.	Contact the product team, because if these cases are happening we need to know about that, so that we can make decisions about whether to performance tune the scanning.  Maybe one day we will speed up the scanning.
     1.	If possible, supply the log file from the customer to the product group.
 
 3.	(This last case only affects customers with unusually fast networks) If the number of files in the job is less than 10, AND the user has included --put-md5 on the command line,  and the available network bandwidth is greater than about 3 Gbps, there’s currently an error where it can say “Disk may be limiting speed” when really it’s our MD5 computations that are limiting the speed.  
-## Suggested debugging steps in this case
-* Does the customer have lots of other files that also need uploading?  If possible, they use larger upload jobs (i.e. more than 10 files per job).  If they do that, this problem will almost always go away.
-* Also, if the customer would like to run a test without –put-MD5, that will show them the true disk performance without the overhead of MD5 calculations.  For some customers, this will be just a test because for production usage they will need the MD5 hash.  But for others, maybe they don’t need the hash and they can run in this faster mode as a solution to the problem.
+    1. Suggested debugging steps in this case
+        * Does the customer have lots of other files that also need uploading?  If possible, they use larger upload jobs (i.e. more than 10 files per job).  If they do that, this problem will almost always go away.
+        * Also, if the customer would like to run a test without –put-MD5, that will show them the true disk performance without the overhead of MD5 calculations.  For some customers, this will be just a test because for production usage they will need the MD5 hash.  But for others, maybe they don’t need the hash and they can run in this faster mode as a solution to the problem.
 
 
 # Service may be limiting speed
@@ -28,9 +29,9 @@ Never displays in the first 30 seconds of a job.  Only displays after first 30 s
 
 After first 30 seconds of job it displays in the following case:
 1.	If the job includes at least one page blob and the Storage Service is limiting the transfer rate for that page blob.  As at April 2019, all page blobs have per-blob throughput limits, and in many cases those limits are much stricter than the overall throughput limit on the storage account.  If those limits are affecting the transfer of any file in the job, this message will be displayed.  
-## Suggested support response
-* Explain the situation to the customer
-* If you want to see the decisions that AzCopy is making, about speed, search the log file for “Page Blob”. This will show you two types of log lines: lines where Service returned a 503 status (telling us to slow down), and lines that report the speed that AzCopy has chosen as a result of the 503s.  AzCopy chooses a separate speed for each page blob, based on the 503s for that particular blob.  The speed will drop after a burst of 503 messages, climb back towards its last-known-best speed, linger there for a while, then probe upwards to see if it can go any faster.
+    1. Suggested support response
+        * Explain the situation to the customer
+        * If you want to see the decisions that AzCopy is making, about speed, search the log file for “Page Blob”. This will show you two types of log lines: lines where Service returned a 503 status (telling us to slow down), and lines that report the speed that AzCopy has chosen as a result of the 503s.  AzCopy chooses a separate speed for each page blob, based on the 503s for that particular blob.  The speed will drop after a burst of 503 messages, climb back towards its last-known-best speed, linger there for a while, then probe upwards to see if it can go any faster.
 
 # Note on use of log files, and brief tips on debugging other performance issues not covered above
 
