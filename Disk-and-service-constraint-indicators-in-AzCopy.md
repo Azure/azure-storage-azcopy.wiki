@@ -42,7 +42,7 @@ When searching AzCopy 10.0.9 log files, it is advisable to use grep (if on Linux
 
 The Linux equivalent is 
 
-`grep PERF .\858ebb30-4796-914f-632e-dc355cda0e1c.log > perfLines.txt`
+`grep PERF ./858ebb30-4796-914f-632e-dc355cda0e1c.log > perfLines.txt`
 
 
 The performance log likes look something like this:
@@ -70,4 +70,4 @@ And, in the case of page blobs, also supply the extracted page blob perf info, l
 (Windows)
 `select-string "Page blob" .\858ebb30-4796-914f-632e-dc355cda0e1c.log | Out-File pageBlobLines.txt`
 (Linux)
-`grep "Page blob" .\858ebb30-4796-914f-632e-dc355cda0e1c.log > pageBlobLines.txt`
+`grep "Page blob" ./858ebb30-4796-914f-632e-dc355cda0e1c.log > pageBlobLines.txt`
