@@ -34,6 +34,10 @@ After first 30 seconds of job it displays in the following case:
         * Explain the situation to the user
         * If you want to see the decisions that AzCopy is making, about speed, search the log file for “Page blob”. This will show you two types of log lines: lines where Service returned a 503 status (telling us to slow down), and lines that report the speed that AzCopy has chosen as a result of the 503s.  AzCopy chooses a separate speed for each page blob, based on the 503s for that particular blob.  The speed will drop after a burst of 503 messages, climb back towards its last-known-best speed, linger there for a while, then probe upwards to see if it can go any faster.
 
+If you want to extract all the relevant log files to a separate file, you can use a command like this PowerShell one (substituting in the correct name for your log file):
+
+`select-string "Page blob" .\858ebb30-4796-914f-632e-dc355cda0e1c.log | Out-File pageBlobLines.txt`
+
 # Note on use of log files, and brief tips on debugging other performance issues not covered above
 
 When searching AzCopy 10.0.9 log files, it is advisable to use grep (if on Linux) or select-string (if in PowerShell on Windows).  For large log files, that’s much more practical that trying to open the whole file in a text editor.  For example, in PowerShell here’s how to extract all the performance information from a log file into a separate file named “perfLines.txt”
