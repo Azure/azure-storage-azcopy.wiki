@@ -2,7 +2,7 @@ When running an upload from Linux, that involves just a small number of large fi
 
 The root cause is that AzCopy reads files sequentially... but, some Linux distros aren’t tuned for optimal sequential read performance of very large files.  In particular, Linux distros are commonly configured to pre-read only 128 KB. That’s not enough for the kind of work AzCopy does. The solution is simply to increase Linux’s pre-read size, for the device in question. 
 
-So, for disk /dev/sdc for example, here’s how you’d do it:
+So, for disk /dev/sdc for example, here’s how you could do it:
 
 `echo 8192 | sudo tee -a /sys/block/sdc/queue/read_ahead_kb`
 
