@@ -7,3 +7,4 @@
  
 **Egress**
 - In addition to the above, for egress AzCopy will need to enumerate blobs using List Blobs calls. 10,000 List Blobs calls cost only 5 cents. Each List Blob call returns up to 5000 blob items in the list.
+- Performing service-to-service transfers counts towards egress on the source storage account. Based upon the bandwidth pricing details [here](https://azure.microsoft.com/en-ca/pricing/details/bandwidth/), within the first 10 TB (but past the first free 5GB) of egress each month, You'll be paying $0.112 per GB transferred out of the source storage account.
