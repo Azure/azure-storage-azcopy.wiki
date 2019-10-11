@@ -6,7 +6,7 @@ Example file:
 
 ```
 File_1.pdf
-subdirA/File_2.pdf
+subdirA\File_2.pdf
 ```
 
 Then, invoke AzCopy like this for uploads:
