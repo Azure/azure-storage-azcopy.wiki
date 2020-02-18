@@ -12,6 +12,7 @@ The overall process looks like this:
 2. At download time, when the file is written to disk, a new hash is computed. This new "download time" hash is compared to the original hash from the time of upload.  If they match, that proves that the downloaded file, as written to disk, exactly matches the original file as read at the time of upload.  By default, AzCopy will signal a failure if they don't match. This behavior can be configured by the `--check-md5` flag.  The default is to check hashes for all blobs that have them, but to do no check on blobs that have no hash.
 
 **Checking lots of blobs**
+
 If you have uploaded a large amount of data, and want to check the MD5 hashes without the time and cost of downloading it, AzCopyV10 offers a shortcut that may help.  Instead of downloading to your own premises, you can download to an Azure VM, and configure AzCopy to check the hashes but not actually save any data to the VM. Because its not saving any data, it can run very fast, and you can check as much data as needed without needing to provision any disks.  
 
 To check MD5s in this way, use a command line like this:
