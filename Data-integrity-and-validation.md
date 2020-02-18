@@ -1,6 +1,6 @@
 **HTTPS**
 
-For security, we recommend the use of HTTPS, rather than HTTP, for all use of AzCopy.  HTTPS is a tamper-resistant protocol, to protect against entities on the network deliberately changing data.  Because of this tamper-resistance, it also provides protection against _accidental _network-level _errors_.
+For security, we recommend the use of HTTPS, rather than HTTP, for all use of AzCopy.  HTTPS is a tamper-resistant protocol, to protect against entities on the network deliberately changing data.  Because of this tamper-resistance, it also provides protection against _accidental_ network-level _errors_.
 
 **MD5 Hashes**
 
