@@ -1,6 +1,6 @@
 **Network error prevention**
 
-TCP includes its own error detection to retry packets where any network errors are detected.  Additionally, the use of HTTPS provides another layer of "error detection" on top of TCP. This is because HTTPS is a tamper-resistant protocol, to protect against entities on the network deliberately changing data.  This tamper-resistance also provides protection against _accidental_ network-level _errors_.
+We encourage the use of HTTPS for all AzCopy traffic. While the primary reason is security, HTTPS also has the side effect of providing another layer of "error detection" on top of TCPs built-in error detection. HTTPS has this effect because it's a tamper-resistant protocol. By preventing anyone _deliberately_ changing your data as it crosses the network, HTTPS also prevents network errors from _accidentally_ changing your data.
 
 **MD5 Hashes**
 
