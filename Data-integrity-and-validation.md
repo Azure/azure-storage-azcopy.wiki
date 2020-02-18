@@ -1,6 +1,6 @@
 **Network error prevention**
 
-We encourage the use of HTTPS for all AzCopy traffic. While the primary reason is security, HTTPS also has the side effect of providing another layer of "error detection" on top of TCPs built-in error detection. HTTPS has this effect because it's a tamper-resistant protocol. By preventing anyone _deliberately_ changing your data as it crosses the network, HTTPS also prevents network errors from _accidentally_ changing your data.
+We encourage the use of HTTPS for all AzCopy traffic. While the primary reason is security, HTTPS also has the side effect of providing another layer of "error detection" on top of TCP's built-in error prevention. HTTPS has this effect because it's a tamper-resistant protocol. By preventing anyone _deliberately_ changing your data as it crosses the network, HTTPS also prevents network errors from _accidentally_ changing your data.
 
 **MD5 Hashes**
 
