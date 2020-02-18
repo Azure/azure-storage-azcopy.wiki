@@ -22,6 +22,6 @@ azcopy copy <urlOfDataToBeChecked> NUL --check-md5 FailIfDifferentOrMissing
 
 Use NUL on Windows and /dev/null on Linux and MacOS.  The key points to note in this command line are that the destination is NUL (or /dev/null) so the data never gets saved, and the check-md5 flag is set to its strictest setting, which says to report failures on any blob that does not have an MD5. (That's stricter than the default, which normally does not report a missing MD5 as an error).
 
-The source, shown above as `<urlOfDataToBeChecked>`, is just the normal blob container or Azure Files URL (do not include the < >).
+The source, shown above as `<urlOfDataToBeChecked>`, is just the blob container or Azure Files URL of the data you want to check (do not include the < >).
 
 If you have Terabytes of data to check, you should use a relatively large VM (e.g. 16 cores) to maximize throughput.  If the VM is in the same region as your Storage account, you won't be charged any data egress fees when running this check.
