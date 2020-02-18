@@ -20,7 +20,7 @@ To check MD5s in this way, use a command line like this:
 azcopy copy <urlOfDataToBeChecked> NUL --check-md5 FailIfDifferentOrMissing
 ```
 
-Use NUL on Windows and /dev/null on Linux and MacOS.  The key points to note in this command line are that the destination is NUL (or /dev/null) so the data never gets saved, and the check-md5 flag is set to its strictest setting, which says to report failures on any blob that does not have an MD5. (That's stricter than the default, which normally does not report a missing MD5 as an error).
+Use NUL on Windows and /dev/null on Linux and MacOS.  The key points to note in this command line are that the destination is NUL (or /dev/null) so the data never gets saved, and the check-md5 flag is set to its strictest setting, which says to report failures on any blob where the hash doesn't match or where the blob has no stored hash. (That's stricter than the default, which normally does not report a the absence of a hash as an error).
 
 The source, shown above as `<urlOfDataToBeChecked>`, is just the blob container or Azure Files URL of the data you want to check (do not include the < >).
 
