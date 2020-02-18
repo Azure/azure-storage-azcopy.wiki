@@ -16,8 +16,12 @@ The overall process looks like this:
 If you have uploaded a large amount of data, and want to check the MD5 hashes without the time and cost of downloading it, AzCopyV10 offers a shortcut that may help.  Instead of downloading to your own premises, you can download to an Azure VM, and configure AzCopy to check the hashes but not actually save any data to the VM. Because its not saving any data, it can run very fast, and you can check as much data as needed without needing to provision any disks.  
 
 To check MD5s in this way, use a command line like this:
-`azcopy copy <url to the data you want to check> NUL --check-md5 FailIfDifferentOrMissing`
+```
+azcopy copy <urlOfDataToBeChecked> NUL --check-md5 FailIfDifferentOrMissing
+```
 
 Use NUL on Windows and /dev/null on Linux and MacOS.  The key points to note in this command line are that the destination is NUL (or /dev/null) so the data never gets saved, and the check-md5 flag is set to its strictest setting, which says to report failures on any blob that does not have an MD5. (That's stricter than the default, which normally does not report a missing MD5 as an error).
+
+The source, shown above as `<urlOfDataToBeChecked>`, is just the normal blob container or Azure Files URL (do not include the < >).
 
 If you have Terabytes of data to check, you should use a relatively large VM (e.g. 16 cores) to maximize throughput.  If the VM is in the same region as your Storage account, you won't be charged any data egress fees when running this check.
