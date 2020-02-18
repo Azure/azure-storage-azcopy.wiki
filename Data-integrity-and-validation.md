@@ -1,6 +1,6 @@
-**HTTPS**
+**Network error prevention**
 
-For security, we recommend the use of HTTPS, rather than HTTP, for all use of AzCopy.  HTTPS is a tamper-resistant protocol, to protect against entities on the network deliberately changing data.  Because of this tamper-resistance, it also provides protection against _accidental_ network-level _errors_.
+TCP includes its own error detection to retry packets where any network errors are detected.  Additionally, the use of HTTPS provides another layer of "error detection" on top of TCP. This is because HTTPS is a tamper-resistant protocol, to protect against entities on the network deliberately changing data.  This tamper-resistance also provides protection against _accidental_ network-level _errors_.
 
 **MD5 Hashes**
 
