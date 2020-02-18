@@ -9,7 +9,7 @@ AzCopyV10 supports MD5 hashes to validate the integrity of file contents.  To op
 The overall process looks like this:
 
 1. At upload time, the hash of the original disk file is computed, and recorded against the blob. I.e. hash of source file is stored against blob.
-2. At download time, when the file is written to disk, a new hash is computed. This new "download time" hash is compared to the original hash from the time of upload.  If they match, that proves that the downloaded file, as written to disk, exactly matches the original file as read at the time of upload.  By default, AzCopy will signal a failure if they don't match. This behavior can be configured by the `--check-md5` flag.  The default is to check hashes for all blobs that have them, but to do no check on blobs that have no hash.
+2. At download time, when the file is written to disk, a new hash is computed. This new "download time" hash is compared to the original hash from the time of upload.  If they match, that proves that the downloaded file, as written to disk, exactly matches the original file as read at the time of upload.  By default, AzCopy will signal a failure if they don't match. This behavior can be configured by the `--check-md5` flag.  The default is to check hashes for all blobs that have them (i.e. all blobs which uploaded with AzCopy's --put-md5 or with another tool that uploads MD5s).
 
 **Checking lots of blobs**
 
