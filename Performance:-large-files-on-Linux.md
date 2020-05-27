@@ -9,3 +9,5 @@ So, for disk /dev/sdc for example, here’s how you could do it:
 We’ve tested several values. 4096 is also OK, but was slightly slower.
 
 Note that if you only do the above, the setting won’t persist after reboots. To make it persistent, you have to script it to be run at startup, typically with systemd on recent distros (such as recent Ubuntu versions) and with /etc/rc.d/rc.local on older ones. (Remove “sudo” from the script when automating it for use at startup).
+
+For additional tips relevant to jobs with small numbers of large files, see [Performance: Large files in general](https://github.com/Azure/azure-storage-azcopy/wiki/Performance:-Large-files-in-general)
