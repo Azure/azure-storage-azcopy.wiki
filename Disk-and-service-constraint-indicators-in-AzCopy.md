@@ -24,7 +24,7 @@ After first 30 seconds of job it displays in the following cases:
 
 3.	(This last case only affects customers with unusually fast networks) If the number of files in the job is less than 10, AND the user has included --put-md5 on the command line,  and the available network bandwidth is greater than about 3 Gbps, there’s currently an error where it can say “Disk may be limiting speed” when really it’s our MD5 computations that are limiting the speed. (See dedicated page [[here|Performance:-Large-files-in-general]]
     1. Suggested steps in this case
-        * Does the user have lots of other files that also need uploading?  If possible, they use larger upload jobs (i.e. more than 10 files per job).  If they do that, this problem will almost always go away.
+        * Does the user have lots of other files that also need uploading?  If so, they should use larger upload jobs (i.e. more than 10 files per job).  If they do that, this problem will almost always go away.
         * Also, if the user would like to run a test without –put-MD5, that will show them the true disk performance without the overhead of MD5 calculations.  For some customers, this will be just a test because for production usage they will need the MD5 hash.  But for others, maybe they don’t need the hash and they can run in this faster mode as a solution to the problem.
 
 
