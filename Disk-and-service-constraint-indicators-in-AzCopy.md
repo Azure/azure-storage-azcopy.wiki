@@ -33,7 +33,7 @@ After first 30 seconds of job it displays in the following cases:
 Never displays in the first 30 seconds of a job.  Only displays after first 30 seconds, since we want things to stabilize before we consider displaying this message.
 
 After first 30 seconds of job it displays in the following case:
-1.	If the job includes at least one page blob and the Storage Service is limiting the transfer rate for that page blob. Page blobs have per-blob throughput limits, and in many cases those limits are much stricter than the overall throughput limit on the storage account.  If those limits are affecting the transfer of any file in the job, this message will be displayed.  
+1.	If the job includes at least one page blob and the Storage Service is limiting the transfer rate for that page blob. Page blobs can have per-blob throughput limits, and in many cases those limits are much stricter than the overall throughput limit on the storage account.  If those limits are affecting the transfer of any file in the job, this message will be displayed.  
 
     1. Suggested steps in this case
         * Check the max throughput for an Azure Managed Disk of a similar size to your Page Blob. We do not expect AzCopy to achieve higher throughput, on any single page blob, than what you would see with a similarly-sized managed disk.  Managed disk speeds are documented on the Azure Managed Disk Pricing page. (Check the units of speed there, they may be Mega _Bytes_ per second (capital B) whereas AzCopy displays Mega _bits_ per second (lower-case b)
