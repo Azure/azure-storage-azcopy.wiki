@@ -99,7 +99,11 @@ TotalBytesTransferred: 3477801
 Final Job Status: Completed
 ```
 
-**d.Metadata handling**
+**d.Object name handling**
+
+Please note that Azure Storage does not permit object name (or any segment in the virtual directory path) to end with trailing dots (ex: dir1/dir2.../file or dir1/dir2/file...). The Storage service will trim away the trailing dots when the copy operation is performed.
+
+**e.Metadata handling**
 
 AWS S3 allows a different charset for object metadata keys compared to Azure Blob storage. AzCopy provides a flag with 3 options to handle invalid metadata key when transferring objects to Azure: s2s-invalid-metadata-handle=ExcludeIfInvalid, FailIfInvalid, RenameIfInvalid.
 
