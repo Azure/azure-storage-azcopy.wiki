@@ -13,3 +13,4 @@ azcopy copy "http://example.com/path/filename" http://account.file.core.windows.
 azcopy copy "http://example.com/path/filename" c:\temp --from-to BlobLocal
 ```
 
+This feature is designed to work with source URLs that either require no authentication, or include an authentication token in the URL. I.e. it's not designed for sources that require a separate 'login' step.
