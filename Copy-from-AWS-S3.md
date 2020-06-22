@@ -154,4 +154,5 @@ b. Storage class of your S3 objects will not be copied/mapped to Blob tier. Your
 
 c. AWS Account Access Keys. i.e. Access key ID and Secret access key is the only supported authentication option for AWS S3 
 
+d. Please be aware of the naming incompatibilities explained in the `Remarks` section.
 
