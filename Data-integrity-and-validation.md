@@ -26,6 +26,6 @@ The source, shown above as `<urlOfDataToBeChecked>`, is just the blob container 
 
 If you have Terabytes of data to check, you should use a relatively large VM (e.g. 16 cores) to maximize throughput.  If the VM is in the same region as your Storage account, you won't be charged any data egress fees when running this check.
 
-** A note on hash formats **
+**A note on hash formats**
 
 Note that, in Azure, the Content-MD5 blob property (where the hash is stored) is not just the raw bytes out of the MD5 algorithim. Instead, to produce a valid Azure Content-MD5, you must take the raw bytes returned by the MD5 algorithm, and base64 encode them.  AzCopy does this automatically. This paragraph is just for users who want to do their own hash computations and compare to those produced by AzCopy
