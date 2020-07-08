@@ -21,3 +21,6 @@ azcopy load clfs -h
 
 ## Coming soon
 The load clfs functionality will be re-implemented inside AzCopy, and there won't be a need to install the extension.
+
+## Note
+This is a preview release of the load command. Please report any issues on the AzCopy Github repo.
