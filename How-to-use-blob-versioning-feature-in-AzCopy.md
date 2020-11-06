@@ -14,7 +14,7 @@ For example :-
 
 `azcopy copy "https://myaccount.blob.core.windows.net/testcontainer/testblob" "D:\\destination" --list-of-versions="D:\\versionids.txt"`
 
-The above command will fetch version ids from `versionIds.txt` file and download those specified versions of blob in `D:\destination` folder.
+The above command will fetch version ids from `versionids.txt` file and download those specified versions of blob in `D:\destination` folder.
 
 This is how versionids.txt file should look like.
 ![](https://azcopymohit.blob.core.windows.net/azcopywiki/public/versions.png)
@@ -29,7 +29,7 @@ There are many ways to get version ids of a blob. One such way is through Azure 
 ![](https://azcopymohit.blob.core.windows.net/azcopywiki/public/fetch_versionids_from_portal.png)
 
 ## Output
-Files will be downloaded in the `D:\destination` folder and as for the nomenclature, files will be named based on their version-ids. For example: If the version id of the blob `testblob` is `2020-0805T17:09:40:5019067Z` then the name of downloaded version will look like `2020-0805T17:09:40:5019067Z-testblob`. Notice that the colons (":") have been replaced by hyphen ('-') and blob name has been appended in the name if the downloaded file.
+Files will be downloaded in the `D:\destination` folder and as for the nomenclature, files will be named based on their version-ids. For example: If the version id of the blob `testblob` is `2020-08-05T17:09:40.5019067Z` then the name of downloaded version will look like `2020-08-05T17-09-40.5019067Z-testblob`. Notice that the colons (":") have been replaced by hyphen ('-') and blob name has been appended in the name if the downloaded file.
  
 ![](https://azcopymohit.blob.core.windows.net/azcopywiki/public/output.png)
  
