@@ -1,5 +1,5 @@
 # Introduction
-Starting AzCopy 10.7.0, (make, list, copy and sync) commands can authenticate to Azure storage by picking up Azure Active Directory credentials from environment varaiables. AzCopy does not store the AAD token on disk, and is discarded after AzCopy operation ends. Also, do note that these credentials cannot be used to login to Azure Files, which still requires a SAS key.<br/>
+Starting AzCopy 10.7.0, (make, list, copy, and sync) commands can authenticate to Azure storage by picking up Azure Active Directory credentials from environment variables, without the need to first invoke the login command. AzCopy does not store the AAD token on disk, and discards it after the AzCopy operation ends. Also, please note that these credentials cannot be used to login to Azure Files, which still requires a SAS key.<br/>
 
 By default, AzCopy attempts to login to default tenant, and AAD endpoint for Azure public cloud (https://login.microsoftonline.com). To override this, set the environment variables AZCOPY_TENANT_ID, and AZCOPY_ACTIVE_DIRECTORY_ENDPOINT appropriately.
 
@@ -25,7 +25,7 @@ INFO: Authenticating to destination using Azure AD
 
 
 ## Using a Managed Identity
-Set variable "AZCOPY_AUTO_LOGIN_TYPE" to "MSI". If you're using System-assigned identity, this is all to be done.<br/>
+Set variable "AZCOPY_AUTO_LOGIN_TYPE" to "MSI". If you're using System-assigned identity, this is all that needs to be done.<br/>
 To authenticate using User-assigned identity, 
 * To use Client ID of user-assigned identity, set "AZCOPY_MSI_CLIENT_ID"
 * To use Object ID, set "AZCOPY_MSI_OBJECT_ID"
