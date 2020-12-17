@@ -13,9 +13,13 @@
 **Parallel Scanning**
 
 By default AzCopy uses parallel hierarchical listing for the Blob endpoint in order to speed up the listing process. For example, given a virtual directory structure that looks like the following:
+
 /dir1
+
 /dir1/dir2
+
 /dir1/dir3
+
 /dir1/dir4
 
 AzCopy first issues a list call at the /dir1 level, and it will get back all the sub-directories in addition to the blobs that are directly under /dir1. Subsequent listing calls would then be issued for /dir1/dir2, /dir1/dir3, and /dir1/dir4 in parallel. This access pattern is optimized for most scenarios, where lots of virtual directories are present and each contains some number of files and sub-directories. And in the case of smaller blobs, parallel listing may also boost the throughput as it makes sure that the scanning process is not the bottleneck. 
