@@ -12,6 +12,6 @@ Then it means that your admin has imposed conditional access policy on what kind
 
 ### Workaround
 
-If your device is among the list of supported platforms, then you could potentially use Storage Explorer, which integrates AzCopy for all data transferring but provides a login workflow that supports passing device information. AzCopy itself also supports MSI and Service Principal, which could be used as an alternative.
+If your device is among the list of supported platforms, then you could potentially use Storage Explorer, which integrates AzCopy for all data transferring (it passes tokens to AzCopy via the secret store) but provides a login workflow that supports passing device information. AzCopy itself also supports MSI and Service Principal, which could be used as an alternative.
 
 If not, please contact your admin for help.
