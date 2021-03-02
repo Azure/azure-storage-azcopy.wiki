@@ -1,5 +1,16 @@
 It is inherently harder to achieve high throughput with small blobs (in the KBs), due to the overhead in terms of data transferred per transaction. The AzCopy Team is working actively on improving the user experience in this scenario. This article discusses some ways to tune the AzCopy tool to increase the throughput.
 
+## Job size
+
+If your data set is large and you have more than 50 million files in a single job, please consider breaking it down into smaller parts.
+
+Above 50 million files per job, AzCopy's job tracking mechanism takes a significant amount of overhead. It is best to keep the jobs around <10 million files for the optimum performance.
+
+There are multiple options for breaking down a job. Some examples:
+
+1. Based on sub folder. You can either copy a single sub folder at a time, or use include-path to select more.
+1. Based on include/exclude patterns (ex: include-pattern="*.pdf" for first job to only copy PDF files, and exclude-pattern="*.pdf" for the second job to copy everything else)
+
 ## Upload and download
 
 Depending on how powerful your machine is, you should ramp up the [AZCOPY_CONCURRENCY_VALUE](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-configure?toc=/azure/storage/blobs/toc.json#optimize-throughput) setting as high as possible without affecting your environment. 
