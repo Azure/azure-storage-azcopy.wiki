@@ -3,18 +3,24 @@
 If you are new to the tool and have a hard time understanding what is the problem in the first place, you can start by determining whether the job succeeded or not by looking at the exit code:
 
 0 – success
+
 1 – error (check the log file)
+
 2 – panic (check log file if exists else file a bug or reach out to support)
 
 Here is more [documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-configure?toc=/azure/storage/blobs/toc.json) on how to interpret the log. Once you understand the exact error message, then it becomes much easier to search for the right key words and figure out the solution.
 
 ## Unrecognized Parameters
 
-One of the most common issues is to getting the error message that your parameters weren't recognized. Don't worry, there are plenty of resources to help you figure out the problem.
+One of the most common issues is to get the error message that your parameters weren't recognized. Don't worry, there are plenty of resources to help you figure out the problem.
 
 ### Workaround
 
-First, please double check whether you are using the right version of AzCopy. If you were previously using the deprecated AzCopy V8, you should know that V10 is a complete rewrite and does not share any syntax with the previous versions. Please refer to this migration guide [here](https://github.com/Azure/azure-storage-azcopy/blob/main/MigrationGuideV8toV10.md).
+First, please double check whether you are using the right version of AzCopy. If you were previously using the deprecated AzCopy V8 or older, you should know that V10 is a complete rewrite and does not share any syntax with the previous versions. Please refer to this migration guide [here](https://github.com/Azure/azure-storage-azcopy/blob/main/MigrationGuideV8toV10.md).
+
+Second, please leverage the built-in help messages, e.g. `azcopy cp -h`. The same information is available (with a small delay) at the [reference documentation website](https://docs.microsoft.com/en-us/azure/storage/common/storage-ref-azcopy-copy?toc=/azure/storage/blobs/toc.json).
+
+Finally, check out our examples [here](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-blobs-upload). If you have any question, please search the Github issues first to see if it was answered already.
 
 ## Login - Conditional Access Policy
 
@@ -55,3 +61,20 @@ If you encounter tcp errors such as "dial tcp: lookup proxy.bla.bla: no such hos
 There are two options:
 1. You can try to update the proxy settings (doc [here](https://docs.microsoft.com/en-us/azure/storage/common/storage-ref-azcopy-configuration-settings?toc=/azure/storage/blobs/toc.json#configure-proxy-settings) to reflect the right configurations.
 2. Or you could bypass the proxy by setting the environment variable NO_PROXY="*".
+
+## Authentication
+
+It is common to encounter error 403s. Sometimes it is benign, for example you might see it in AzCopy logs that a HEAD request got 403, which in most cases is okay and the tool was simply checking whether a resource was public. 
+
+In other situations, you may have failed transfers, where AzCopy aborts right away when a 403 is encountered. In this case, the request was essential and its failure indicates that the rest of the transfers will most likely fail.
+
+### Workaround
+
+1. If you are using a SAS, please verify:
+  1. The expiration and start times are appropriate. 
+  1. You selected all the necessary permissions.
+  1. You generated the token using an official SDK or tool. Try Storage Explorer if you haven't already.
+1. If you are using RBAC (i.e. you called `azcopy login`), please verify:
+  1. You have the right roles assigned to your identity, e.g. Storage Blob Data Contributor.
+1. If you are using ADLS Gen2 ACLs, please verify:
+  1. The right permissions for your identity are present on all the entities (files and directories) that you intend to manipulate. 
