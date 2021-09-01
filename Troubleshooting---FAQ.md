@@ -1,3 +1,21 @@
+## Not sure where to get started
+
+If you are new to the tool and have a hard time understanding what is the problem in the first place, you can start by determining whether the job succeeded or not by looking at the exit code:
+
+0 – success
+1 – error (check the log file)
+2 – panic (check log file if exists else file a bug or reach out to support)
+
+Here is more [documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-configure?toc=/azure/storage/blobs/toc.json) on how to interpret the log. Once you understand the exact error message, then it becomes much easier to search for the right key words and figure out the solution.
+
+## Unrecognized Parameters
+
+One of the most common issues is to getting the error message that your parameters weren't recognized. Don't worry, there are plenty of resources to help you figure out the problem.
+
+### Workaround
+
+First, please double check whether you are using the right version of AzCopy. If you were previously using the deprecated AzCopy V8, you should know that V10 is a complete rewrite and does not share any syntax with the previous versions. Please refer to this migration guide [here](https://github.com/Azure/azure-storage-azcopy/blob/main/MigrationGuideV8toV10.md).
+
 ## Login - Conditional Access Policy
 
 If you are getting the following error when invoking the login command:
@@ -15,3 +33,25 @@ Then it means that your admin has imposed conditional access policy on what kind
 If your device is among the list of supported platforms, then you could potentially use Storage Explorer, which integrates AzCopy for all data transferring (it passes tokens to AzCopy via the secret store) but provides a login workflow that supports passing device information. AzCopy itself also supports MSI and Service Principal, which could be used as an alternative.
 
 If not, please contact your admin for help.
+
+## Firewall/Private Endpoint issues
+
+If you encounter authorization failures (403) while performing service-to-service copies and you have firewall or private endpoint enabled, there is a possibility that you haven't configured the network settings correctly, and they are preventing you from transferring data using the client machine where AzCopy is running.
+
+### Workaround
+
+Please double check that:
+ 
+- The machine where AzCopy is running needs to be able to access the source account.
+- The machine running AzCopy needs to be able to access the destination account.
+- As long as the above conditions are met, then the account to account copy will work (with no other firewall config). Effectively the service will use the IP address of the AzCopy client machine to authorize the source to destination traffic. i.e. it will magically and securely work, without you needing to tell one storage account.
+
+## Proxy
+
+If you encounter tcp errors such as "dial tcp: lookup proxy.bla.bla: no such host", it means that your environment is not configured properly to use the right proxy or you are using an advanced proxy that AzCopy does not recognize.
+
+### Workaround
+
+There are two options:
+1. You can try to update the proxy settings (doc [here](https://docs.microsoft.com/en-us/azure/storage/common/storage-ref-azcopy-configuration-settings?toc=/azure/storage/blobs/toc.json#configure-proxy-settings) to reflect the right configurations.
+2. Or you could bypass the proxy by setting the environment variable NO_PROXY="*".
