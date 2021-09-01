@@ -2,8 +2,10 @@
 - The block size is configurable through the block-size flag, and can be increased up to 100MB.
 
 **Ingress**
+- You will get charged for transactions costs.
 - If you have 1TB data, it will cost AzCopy at least 131,072 REST API requests using 8MB blocks. Note that network failures, or throttling errors may trigger retries for the REST requests but will likely be negligible overall.
-- Based on the pricing info [here](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/), for an LRS Hot account in West US 2 the ingress will cost 65 cents.
+- Based on the pricing info [here](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/), for an LRS Hot account in West US 2 the ingress will cost 85 cents.
+- Please leverage the [pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/) for estimates.
  
 **Egress**
 - In addition to the above, for egress AzCopy will need to enumerate blobs using List Blobs calls. 10,000 List Blobs calls cost only 5 cents. Each List Blob call returns up to 5000 blob items in the list.
