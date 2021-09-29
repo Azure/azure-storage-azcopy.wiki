@@ -10,6 +10,49 @@ If you are new to the tool and have a hard time understanding what is the proble
 
 Here is more [documentation](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-configure?toc=/azure/storage/blobs/toc.json) on how to interpret the log. Once you understand the exact error message, then it becomes much easier to search for the right key words and figure out the solution.
 
+## Authentication
+
+It is common to encounter error 403s. Sometimes it is benign, for example you might see it in AzCopy logs that a HEAD request got 403, which in most cases is okay and the tool was simply checking whether a resource was public. 
+
+In other situations, you may have failed transfers, where AzCopy aborts right away when a 403 is encountered. In this case, the request was essential and its failure indicates that the rest of the transfers will most likely fail.
+
+### Workaround
+
+1. If you are using a SAS, please verify:
+    1. The expiration and start times are appropriate. 
+    1. You selected all the necessary permissions.
+    1. You generated the token using an official SDK or tool. Try Storage Explorer if you haven't already.
+1. If you are using RBAC (i.e. you called `azcopy login`), please verify:
+    1. You have the right roles assigned to your identity, e.g. Storage Blob Data Contributor.
+1. If you are using ADLS Gen2 ACLs, please verify:
+    1. The right permissions for your identity are present on all the entities (files and directories) that you intend to manipulate. 
+
+Additional documentation available:
+1. https://docs.microsoft.com/azure/storage/blobs/assign-azure-role-data-access
+2. https://docs.microsoft.com/azure/storage/blobs/data-lake-storage-access-control
+
+## Firewall/Private Endpoint issues
+
+If you encounter authorization failures (403) while performing service-to-service copies and you have firewall or private endpoint enabled, there is a possibility that you haven't configured the network settings correctly, and they are preventing you from transferring data using the client machine where AzCopy is running.
+
+### Workaround
+
+Please double check that:
+ 
+- The machine where AzCopy is running needs to be able to access the source account.
+- The machine running AzCopy needs to be able to access the destination account.
+- As long as the above conditions are met, then the account to account copy will work (with no other firewall config). Effectively the service will use the IP address of the AzCopy client machine to authorize the source to destination traffic. i.e. it will magically and securely work, without you needing to tell one storage account.
+
+## Proxy
+
+If you encounter tcp errors such as "dial tcp: lookup proxy.bla.bla: no such host", it means that your environment is not configured properly to use the right proxy or you are using an advanced proxy that AzCopy does not recognize.
+
+### Workaround
+
+There are two options:
+1. You can try to update the proxy settings (doc [here](https://docs.microsoft.com/en-us/azure/storage/common/storage-ref-azcopy-configuration-settings?toc=/azure/storage/blobs/toc.json#configure-proxy-settings) to reflect the right configurations.
+2. Or you could bypass the proxy by setting the environment variable NO_PROXY="*".
+
 ## Unrecognized Parameters
 
 One of the most common issues is to get the error message that your parameters weren't recognized. Don't worry, there are plenty of resources to help you figure out the problem.
@@ -40,41 +83,7 @@ If your device is among the list of supported platforms, then you could potentia
 
 If not, please contact your admin for help.
 
-## Firewall/Private Endpoint issues
+## Known constraints with AzCopy
 
-If you encounter authorization failures (403) while performing service-to-service copies and you have firewall or private endpoint enabled, there is a possibility that you haven't configured the network settings correctly, and they are preventing you from transferring data using the client machine where AzCopy is running.
-
-### Workaround
-
-Please double check that:
- 
-- The machine where AzCopy is running needs to be able to access the source account.
-- The machine running AzCopy needs to be able to access the destination account.
-- As long as the above conditions are met, then the account to account copy will work (with no other firewall config). Effectively the service will use the IP address of the AzCopy client machine to authorize the source to destination traffic. i.e. it will magically and securely work, without you needing to tell one storage account.
-
-## Proxy
-
-If you encounter tcp errors such as "dial tcp: lookup proxy.bla.bla: no such host", it means that your environment is not configured properly to use the right proxy or you are using an advanced proxy that AzCopy does not recognize.
-
-### Workaround
-
-There are two options:
-1. You can try to update the proxy settings (doc [here](https://docs.microsoft.com/en-us/azure/storage/common/storage-ref-azcopy-configuration-settings?toc=/azure/storage/blobs/toc.json#configure-proxy-settings) to reflect the right configurations.
-2. Or you could bypass the proxy by setting the environment variable NO_PROXY="*".
-
-## Authentication
-
-It is common to encounter error 403s. Sometimes it is benign, for example you might see it in AzCopy logs that a HEAD request got 403, which in most cases is okay and the tool was simply checking whether a resource was public. 
-
-In other situations, you may have failed transfers, where AzCopy aborts right away when a 403 is encountered. In this case, the request was essential and its failure indicates that the rest of the transfers will most likely fail.
-
-### Workaround
-
-1. If you are using a SAS, please verify:
-    1. The expiration and start times are appropriate. 
-    1. You selected all the necessary permissions.
-    1. You generated the token using an official SDK or tool. Try Storage Explorer if you haven't already.
-1. If you are using RBAC (i.e. you called `azcopy login`), please verify:
-    1. You have the right roles assigned to your identity, e.g. Storage Blob Data Contributor.
-1. If you are using ADLS Gen2 ACLs, please verify:
-    1. The right permissions for your identity are present on all the entities (files and directories) that you intend to manipulate. 
+1. Copying data from government clouds to commercial clouds is not supported. The reverse is supported.
+1. Asynchronous service-side copy is not supported. AzCopy performs synchronous copy only. In other words, by the time the job finishes, the data has actually been moved.
