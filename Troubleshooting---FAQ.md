@@ -37,11 +37,12 @@ If you encounter authorization failures (403) while performing service-to-servic
 
 ### Workaround
 
-Please double check that:
+If you are uploading/downloading between the cloud and an on-premise machine, please double check that:
+- The machine running AzCopy is able to access the source or destination account. This could mean adding the machine's public IP address to the firewall allow list.
  
-- The machine where AzCopy is running needs to be able to access the source account.
-- The machine running AzCopy needs to be able to access the destination account.
-- As long as the above conditions are met, then the account to account copy will work (with no other firewall config). Effectively the service will use the IP address of the AzCopy client machine to authorize the source to destination traffic. i.e. it will magically and securely work, without you needing to tell one storage account.
+If you are performing service to service copies, please double check that: 
+- The machine running AzCopy is able to access **BOTH** the source **AND** the destination account. This could mean adding the machine's public IP address to both accounts' firewall allow list.
+- As long as the above condition is met, then the account to account copy will work (with no other firewall config). Effectively the service will use the IP address of the AzCopy client machine to authorize the source to destination traffic. i.e. it will magically and securely work, without you needing to tell one storage account.
 
 ## Proxy
 
