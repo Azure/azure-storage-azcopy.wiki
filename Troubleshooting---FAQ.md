@@ -54,6 +54,20 @@ There are two options:
 1. You can try to update the proxy settings (doc [here](https://docs.microsoft.com/en-us/azure/storage/common/storage-ref-azcopy-configuration-settings?toc=/azure/storage/blobs/toc.json#configure-proxy-settings) to reflect the right configurations.
 2. Or you could bypass the proxy by setting the environment variable NO_PROXY="*".
 
+Here are the endpoints that AzCopy needs to use:
+
+Login endpoints:
+- login.microsoftonline.com (global Azure)
+- login.chinacloudapi.cn (Azure China)
+- login.microsoftonline.de (Azure Germany)
+- login.microsoftonline.us (Azure US Government)
+
+Azure Storage endpoints:
+- (blob|file|dfs).core.windows.net (global Azure)
+- (blob|file|dfs).core.chinacloudapi.cn (Azure China)
+- (blob|file|dfs).core.cloudapi.de (Azure Germany)
+- (blob|file|dfs).core.usgovcloudapi.net (Azure US Government)
+
 ## Unrecognized Parameters
 
 One of the most common issues is to get the error message that your parameters weren't recognized. Don't worry, there are plenty of resources to help you figure out the problem.
