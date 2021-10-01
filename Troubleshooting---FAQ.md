@@ -68,6 +68,14 @@ Azure Storage endpoints:
 - (blob|file|dfs).core.cloudapi.de (Azure Germany)
 - (blob|file|dfs).core.usgovcloudapi.net (Azure US Government)
 
+## x509: certificate signed by unknown authority
+
+Getting this error is often related to the usage of a proxy, which is using an SSL cert that’s not trusted by the OS. Please verify your settings and make sure that the cert is trusted at the OS level.
+
+### Workaround
+
+We recommend adding the certificate to your machine(s)' root certificate store as that's where the trusted authorities live. 
+
 ## Unrecognized Parameters
 
 One of the most common issues is to get the error message that your parameters weren't recognized. Don't worry, there are plenty of resources to help you figure out the problem.
