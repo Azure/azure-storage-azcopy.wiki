@@ -44,6 +44,11 @@ If you are performing service to service copies, please double check that:
 - The machine running AzCopy is able to access **BOTH** the source **AND** the destination account. This could mean adding the machine's public IP address to both accounts' firewall allow list.
 - As long as the above condition is met, then the account to account copy will work (with no other firewall config). Effectively the service will use the IP address of the AzCopy client machine to authorize the source to destination traffic. i.e. it will magically and securely work, without you needing to tell one storage account.
 
+Additional notes about private endpoint:
+1. PrivateLink is at VNet/Subnet level. If you setup PrivateLink in VNet1/Subnet1 but your VM is in VNet1/Subnet2 the request will NOT be through PrivateLink.
+1. When an account has private link it does not mean internet traffic is denied. It only means traffic from such VNet will go through such private endpoint.
+1. PrivateLink / VNet only work in single region. Traffic across region is always regular internet traffic (there are few ways to make this work, such as VNet peering)
+
 ## Proxy
 
 If you encounter tcp errors such as "dial tcp: lookup proxy.bla.bla: no such host", it means that your environment is not configured properly to use the right proxy or you are using an advanced proxy that AzCopy does not recognize.
