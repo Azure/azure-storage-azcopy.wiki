@@ -1,12 +1,12 @@
-# AzCopy Downloader Scripts
+# Download from CSV input with PowerShell or Bash and AzCopy
 
-The scripts detailed in this document can be used to download the files listed in the CSV file provided by Microsoft. The scripts rely on several dependencies, including AzCopy v10.
+The scripts detailed in this document can be used to download files listed in a CSV file. A sample CSV format is detailed below. The scripts rely on several dependencies, including AzCopy v10.
 
 - [CSV format](#csv-format)
 - [Download instructions](#download-instructions)
 - [Windows PowerShell Script](#windows-powershell-script)
   - [PowerShell Script](#powershell-script)
-- [Linux Bash Script](#linux-bash-script)
+- [Linux/macOS Bash Script](#linuxmacos-bash-script)
   - [Bash Script](#bash-script)
 
 ## CSV format
@@ -17,19 +17,15 @@ The scripts detailed in this document can be used to download the files listed i
 | mystorageaccount | /container2/myfile2.txt |
 | mystorageaccount | /container3/myfile3.txt |
 
+<!-- Download sample CSV [AzCopyInputObjects.csv](./AzCopyInputObjects.csv). -->
+
 ## Download instructions
 
-1. First, download the AzCopy V10 executable file to any directory on your computer. AzCopy V10 is just an executable file, so there's nothing to install.
+1. Copy your CSV file to the same directory as the AzCopy executable.
 
-   - [Windows 64-bit](https://aka.ms/downloadazcopy-v10-windows) (zip)
-   - [Windows 32-bit](https://aka.ms/downloadazcopy-v10-windows-32bit) (zip)
-   - [Linux x86-64](https://aka.ms/downloadazcopy-v10-linux) (tar)
+2. Rename your CSV file to `AzCopyInputObjects.csv`.
 
-   These files are compressed as a zip file (Windows) or a tar file (Linux). To download and decompress the tar file on Linux, see the documentation for your Linux distribution.
-
-1. Once AzCopy has been extracted, copy the CSV file your were provided to the same directory as the AzCopy executable.
-
-1. Next, determine what type of authorization credential you will use with AzCopy. You can provide authorization credentials by using Azure Active Directory (AD), or by using a Shared Access Signature (SAS) token.
+3. Next, determine what type of authorization credential you will use with AzCopy. You can provide authorization credentials by using Azure Active Directory (AD), or by using a Shared Access Signature (SAS) token.
 
     Use this table as a guide:
 
@@ -42,11 +38,11 @@ The scripts detailed in this document can be used to download the files listed i
     - To authorize access by using Azure AD, see [Authorize access to blobs with AzCopy and Azure Active Directory (Azure AD)](https://docs.microsoft.com/azure/storage/common/storage-use-azcopy-authorize-azure-active-directory).
     - To learn more about SAS tokens and how to obtain one, see [Using shared access signatures (SAS)](https://docs.microsoft.com/azure/storage/common/storage-sas-overview).
 
-1. From the directory that contains both your CSV file and AzCopy, execute one of the provided scripts for Windows or Linux.
+4. From the directory that contains both your CSV file execute one of the provided scripts for Windows or Linux.
 
 ## Windows PowerShell Script
 
-1. Save this script with the name `AzScrubberDownloader.ps1` to the same directory that contains your CSV file and AzCopy.
+1. Save this script with the name `AzCopyDownloadFromCSV.ps1` to the same directory that contains your CSV file.
 
 2. If you are using a SAS token for authorization, set the `$sasToken` variable in the script to the value of the token you obtained earlier.
 
@@ -55,16 +51,14 @@ The scripts detailed in this document can be used to download the files listed i
 3. Execute the script:
 
     ```powershell
-    .\AzScrubberDownloader.ps1
+    .\AzCopyDownloadFromCSV.ps1
     ```
+
+    > **Note:** The script will create a child directory (`Downloads`) and any necessary child directories to download objects to the same path presented in the `PartitionKey` column in the CSV.
 
 ### PowerShell Script
 
 ```powershell
-# Uncomment this line if you are using Azure AD authorization
-
-#.\azcopy.exe login
-
 # Set the following variable to your SAS token. If you are using Azure AD for authorization, this variable does not need to be set.
 
 $sasToken = ""
@@ -72,6 +66,23 @@ $blobEndpoint = ".blob.core.windows.net"
 
 $invocation = (Get-Variable MyInvocation).Value
 $directoryPath = Split-Path $invocation.MyCommand.Path  
+
+# Download and extract AzCopy
+$azCopyZip = "$directoryPath\AzCopy.Zip"
+$azCopyUri = "https://aka.ms/downloadazcopy-v10-windows"
+
+Write-Host "Downloading AzCopy..." -ForegroundColor Green
+
+Start-BitsTransfer -Source "https://aka.ms/downloadazcopy-v10-windows" -Destination $azCopyZip
+
+Write-Host "`tExtracting AzCopy..." -ForegroundColor Yellow
+Expand-Archive $azCopyZip $directoryPath -Force
+
+Get-ChildItem "$($directoryPath)\*\*" | Move-Item -Destination "$($directoryPath)\" -Force
+
+# Uncomment this line if you are using Azure AD authorization
+
+#.\azcopy.exe login
 
 $directoryPathForDownload= $directoryPath + "\" +"Downloads"
 if(!(Test-Path -path $directoryPathForDownload)) {  
@@ -81,7 +92,7 @@ if(!(Test-Path -path $directoryPathForDownload)) {
     Write-Host "The folder path $($directoryPathForDownload) already exists" -ForegroundColor Yellow
 }
 
-$csv = Import-Csv -Path .\ScrubberOutput.csv
+$csv = Import-Csv -Path .\AzCopyInputObjects.csv
 
 Write-Host "Downloading $($csv.Length) objects..." -ForegroundColor Green
 
@@ -109,28 +120,26 @@ foreach ($object in $csv) {
 Write-Host "Download complete!" -ForegroundColor Green
 ```
 
-## Linux Bash Script
+## Linux/macOS Bash Script
 
-1. Save this script with the name `AzScrubberDownloader.sh` to the same directory that contains your CSV file and AzCopy.
+1. Save this script with the name `AzCopyDownloadFromCSV.sh` to the same directory that contains your CSV file.
 
 2. If you are using a SAS token for authorization, set the `$sasToken` variable in the script to the value of the token you obtained earlier.
 
-    > **Note:** If you are using Azure AD for authorization, this variable does not need to be set. Uncomment the line `.\azcopy.exe login`.
+    > **Note:** If you are using Azure AD for authorization, this variable does not need to be set. Uncomment the line `./azcopy login`.
 
 3. Execute the script:
 
     ```powershell
-    .\AzScrubberDownloader.ps1
+    ./AzCopyDownloadFromCSV.sh
     ```
+
+    > **Note:** The script will create a child directory (`Downloads`) and any necessary child directories to download objects to the same path presented in the `PartitionKey` column in the CSV.
 
 ### Bash Script
 
 ```sh
 #!/bin/bash
-
-# Uncomment this line if you are using Azure AD authorization
-
-#.\azcopy login
 
 # Set the following variable to your SAS token. If you are using Azure AD for authorization, this variable does not need to be set.
 
@@ -138,6 +147,25 @@ sasToken=""
 blobEndpoint=".blob.core.windows.net"
 
 directoryPath=$(pwd)
+
+# Download and extract AzCopy
+azCopyZip="$directoryPath/AzCopy.tar.gz"
+azCopyUri="https://aka.ms/downloadazcopy-v10-linux"
+
+if [ "$(uname)" == "Darwin" ]; then
+    # macOS 
+    azCopyUri="https://aka.ms/downloadazcopy-v10-mac"
+fi 
+
+echo "Downloading and extracting AzCopy..."
+
+curl -L -o "$azCopyZip" "$azCopyUri"
+
+tar --strip-components=1 -xzf "$azCopyZip"
+
+# Uncomment this line if you are using Azure AD authorization
+
+#./azcopy login
 
 directoryPathForDownload="$directoryPath/Downloads"
 
@@ -175,7 +203,7 @@ echo "Downloading objects..."
         # force an empty stdin to azcopy - https://github.com/Azure/azure-storage-azcopy/issues/974
         : | ./azcopy copy "$objectUrl" "$downloadPath" --recursive --from-to=BlobLocal
     done 
-} < "$directoryPath/ScrubberOutput.csv"
+} < "$directoryPath/AzCopyInputObjects.csv"
 
 echo "Download complete!"
 ```
