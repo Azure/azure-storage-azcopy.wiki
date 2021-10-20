@@ -91,6 +91,8 @@ First, please double check whether you are using the right version of AzCopy. If
 
 Second, please leverage the built-in help messages, e.g. `azcopy cp -h`. The same information is available (with a small delay) at the [reference documentation website](https://docs.microsoft.com/en-us/azure/storage/common/storage-ref-azcopy-copy?toc=/azure/storage/blobs/toc.json).
 
+Third, we provide an education tool located [here](https://azcopyvnextrelease.z22.web.core.windows.net/), which demonstrates the main commands and the main flags/knobs.
+
 Finally, check out our examples [here](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-blobs-upload). If you have any question, please search the Github issues first to see if it was answered already.
 
 ## Login - Conditional Access Policy
@@ -111,7 +113,20 @@ If your device is among the list of supported platforms, then you could potentia
 
 If not, please contact your admin for help.
 
+## Server Busy, network errors, timeouts
+
+If you are seeing a large number of failed requests with the 503 Server Busy status, you are being throttled by the Storage service. If you are seeing network errors or timeouts, you might be pushing through too much data across your infrastructure and they are not handling it well. In all cases, the workaround is similar.
+
+If you are seeing a large file failing over and over again due to certain chunks failing each time, you should also try the following workaround.
+
+### Workaround
+
+You can follow the instructions from this [document](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-optimize?toc=/azure/storage/blobs/toc.json#increase-the-number-of-concurrent-requests) to limit the concurrent network connections or throughput limit depending on your specific case. The suggested approach is to lower the performance drastically at first, and observe whether it solved the initial problem, then finally ramp back up until an overall balance is achieved. 
+
+### Workaround
+
 ## Known constraints with AzCopy
 
 1. Copying data from government clouds to commercial clouds is not supported. The reverse is supported.
 1. Asynchronous service-side copy is not supported. AzCopy performs synchronous copy only. In other words, by the time the job finishes, the data has actually been moved.
+1. If you are copying to Azure Files and you forgot to specify the flag --preserve-smb-permissions, and you do not want to transfer the data again, you could consider using Robocopy to bring over the permissions alone. 
