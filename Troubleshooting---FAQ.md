@@ -119,6 +119,8 @@ If you are seeing a large number of failed requests with the 503 Server Busy sta
 
 If you are seeing a large file failing over and over again due to certain chunks failing each time, you should also try the following workaround.
 
+Note: if you are performing a service to service copy using AzCopy, the quality/reliability of the network from where you orchestrate the copy may impact the overall performance, as AzCopy initiates calls for each file to perform the copying of the data on the service side.
+
 ### Workaround
 
 You can follow the instructions from this [document](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-optimize?toc=/azure/storage/blobs/toc.json#increase-the-number-of-concurrent-requests) to limit the concurrent network connections or throughput limit depending on your specific case. The suggested approach is to lower the performance drastically at first, and observe whether it solved the initial problem, then finally ramp back up until an overall balance is achieved. 
