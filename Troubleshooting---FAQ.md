@@ -132,3 +132,11 @@ You can follow the instructions from this [document](https://docs.microsoft.com/
 1. Copying data from government clouds to commercial clouds is not supported. The reverse is supported.
 1. Asynchronous service-side copy is not supported. AzCopy performs synchronous copy only. In other words, by the time the job finishes, the data has actually been moved.
 1. If you are copying to Azure Files and you forgot to specify the flag --preserve-smb-permissions, and you do not want to transfer the data again, you could consider using Robocopy to bring over the permissions alone. 
+
+## Known temporary issues
+
+1. There is a service issue impacting AzCopy 10.11+ which are using the [PutBlobFromURL API](https://docs.microsoft.com/en-us/rest/api/storageservices/put-blob-from-url) to copy blobs smaller than the given block size (whose default is 8MiB). If the user has any firewall (VNet / IP / PL / SE Policy) on the source account, the PutBlobFromURL API may mistakenly give back `409 Copy source blob has been modified`. A service side fix is being deployed and should be fully rolled out in a few weeks (status as of 11/12/2021). The workaround is to use AzCopy 10.10.
+    1. https://azcopyvnext.azureedge.net/release20210415/azcopy_darwin_amd64_10.10.0.zip
+    1. https://azcopyvnext.azureedge.net/release20210415/azcopy_linux_amd64_10.10.0.tar.gz
+    1. https://azcopyvnext.azureedge.net/release20210415/azcopy_windows_386_10.10.0.zip
+    1. https://azcopyvnext.azureedge.net/release20210415/azcopy_windows_amd64_10.10.0.zip
