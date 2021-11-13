@@ -43,6 +43,7 @@ If you are uploading/downloading between the cloud and an on-premise machine, pl
 If you are performing service to service copies, please double check that: 
 - The machine running AzCopy is able to access **BOTH** the source **AND** the destination account. This could mean adding the machine's public IP address to both accounts' firewall allow list.
 - As long as the above condition is met, then the account to account copy will work (with no other firewall config). Effectively the service will use the IP address of the AzCopy client machine to authorize the source to destination traffic. i.e. it will magically and securely work, without you needing to tell one storage account.
+- In case your VM does not or cannot have a public IP address, you should consider using a private endpoint: https://docs.microsoft.com/en-us/azure/storage/common/storage-private-endpoints.
 
 Additional notes about private endpoint:
 1. PrivateLink is at VNet/Subnet level. If you setup PrivateLink in VNet1/Subnet1 but your VM is in VNet1/Subnet2 the request will NOT be through PrivateLink.
