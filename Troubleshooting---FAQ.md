@@ -133,6 +133,7 @@ You can follow the instructions from this [document](https://docs.microsoft.com/
 1. Copying data from government clouds to commercial clouds is not supported. The reverse is supported.
 1. Asynchronous service-side copy is not supported. AzCopy performs synchronous copy only. In other words, by the time the job finishes, the data has actually been moved.
 1. If you are copying to Azure Files and you forgot to specify the flag --preserve-smb-permissions, and you do not want to transfer the data again, you could consider using Robocopy to bring over the permissions alone. 
+1. Azure Functions has a different endpoint for MSI authentication, which AzCopy does not support yet.
 
 ## Known temporary issues
 
