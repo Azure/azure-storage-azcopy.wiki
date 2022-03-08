@@ -1,3 +1,6 @@
+## **DEPRECATED**
+Please note that this command has been deprecated. The recommended approach is to mount an HPC Cache over NFS and use it as a regular POSIX filesystem.
+
 ## Getting Started
 The `load` command (only available on Linux) can copy data into an empty Azure Blob Container and store it in Microsoft's Avere Cloud FileSystem (CLFS) format. The proprietary CLFS format is used by the Azure HPC Cache and Avere vFXT for Azure products.
 
@@ -59,9 +62,6 @@ Please refer to the in-app help message for more info:
 ```
 azcopy load clfs -h
 ```
-
-## Coming soon
-The load clfs functionality will be re-implemented inside AzCopy, and there won't be a need to install the extension.
 
 ## Note
 This is a preview release of the load command. Please report any issues on the AzCopy Github repo.
