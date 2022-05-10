@@ -2,7 +2,7 @@ Starting 10.15, AzCopy allows to dynamically change throughput of a job in progr
 
 `{"TimeStamp":"<T>","RequestType":"PerformanceAdjustment","Value":"{\"cap-mbps\": \"<V>\"}"}`
 
-Where T is time at which the request is was made and, V is the updated value of the bandwidth in Mbps. Example: To change the bandwidth to 50Mbps, 
+Where T is RFC8339 time at which the request is made and, V is the updated value of the bandwidth in Mbps. Example: To change the bandwidth to 50Mbps, 
 
 `{"TimeStamp":"2022-05-08T04:15:26.5320283-07:00","RequestType":"PerformanceAdjustment","Value":"{\"cap-mbps\": \"50\"}"}`
 
