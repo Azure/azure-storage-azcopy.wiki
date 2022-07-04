@@ -1,5 +1,3 @@
-# AzCopy Set Properties 
-
 AzCopy supports setting properties on the given location (Blob, File, ADLS Gen2) from release 10.16.0 onwards.
 
 At present, we support setting following properties :- 
