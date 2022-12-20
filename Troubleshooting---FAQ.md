@@ -22,6 +22,7 @@ In other situations, you may have failed transfers, where AzCopy aborts right aw
     1. The expiration and start times are appropriate. 
     1. You selected all the necessary permissions.
     1. You generated the token using an official SDK or tool. Try Storage Explorer if you haven't already.
+    1. For service to service copies since the copy is performed by the service, IP based SAS is not valid 
 1. If you are using RBAC (i.e. you called `azcopy login`), please verify:
     1. You have the right roles assigned to your identity, e.g. Storage Blob Data Contributor.
 1. If you are using ADLS Gen2 ACLs, please verify:
