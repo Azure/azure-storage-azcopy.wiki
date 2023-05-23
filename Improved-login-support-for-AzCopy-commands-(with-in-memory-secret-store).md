@@ -41,7 +41,7 @@ INFO: Authenticating to destination using Azure AD
 ## Authenticate as a user
 ````
 [user@machine:~]$ export AZCOPY_AUTO_LOGIN_TYPE=DEVICE
-[user@machine:~]$ azcopy list https://storenakulkar.blob.core.windows.net
+[user@machine:~]$ azcopy list https://<account>.blob.core.windows.net
 To sign in, use a web browser to open the page https://microsoft.com/devicelogin and enter the code AWRKVXE8P to authenticate.
 
 INFO: Logging in under the "Common" tenant. This will log the account in under its home tenant.
