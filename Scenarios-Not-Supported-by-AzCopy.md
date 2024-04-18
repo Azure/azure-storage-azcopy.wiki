@@ -39,7 +39,7 @@ In a scenario where we're copying files from our local system to a blob containe
 As you can see here the copy operation succeeds 
 ![1](https://github.com/Azure/azure-storage-azcopy/assets/151769451/88d67564-339b-4fea-91e6-05c026403c94)
 
-During the transfer process, attempting to rename a file will not be supported. For instance, let's say we try to rename a file from "POC" to "TEST" while the transfer is in progress. Despite our attempt, the "POC" folder will continue to be copied. Similarly, during the copy if we try to delete 5 files notably still in wont be supported as can be observed in the destination container.
+During the transfer process, attempting to rename a file will not be supported. For instance, let's say we try to rename a file from "POC" to "TEST" while the transfer is in progress. Despite our attempt, the "POC" folder will continue to be copied. Similarly, during the copy if we try to delete 5 files notably still in wont be supported as can be observed in the destination container as well as in the copy operation.
 ![2](https://github.com/Azure/azure-storage-azcopy/assets/151769451/d0894e65-56fa-47ac-a269-040643da253a)
 
 
