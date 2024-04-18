@@ -30,3 +30,16 @@ Whereas, it can be clearly observed the second remove operation completes with e
 ![2](https://github.com/Azure/azure-storage-azcopy/assets/151769451/d2110185-5d21-4e57-bada-111557849e0e)
 
  
+
+## Modifying Local Files While Transfer Job is in Progress:
+AzCopy does not support modifying or editing local files that are being transferred during an ongoing job. Attempting to modify files that are part of an active transfer may result in errors, data corruption, or job failure. For example, if a user attempts to rename or delete a file that AzCopy is currently transferring, it may cause the transfer operation to fail or result in unexpected behavior.
+
+In a scenario where we're copying files from our local system to a blob container, it's important to note that while the file transfer is ongoing, AzCopy does not support renaming or deleting files. Any attempts to rename or delete files during the transfer process will not be supported.
+
+As you can see here the copy operation succeeds 
+![1](https://github.com/Azure/azure-storage-azcopy/assets/151769451/88d67564-339b-4fea-91e6-05c026403c94)
+
+During the transfer process, attempting to rename a file will not be supported. For instance, let's say we try to rename a file from "POC" to "TEST" while the transfer is in progress. Despite our attempt, the "POC" folder will continue to be copied. Similarly, during the copy if we try to delete 5 files notably still in wont be supported as can be observed in the destination container.
+![2](https://github.com/Azure/azure-storage-azcopy/assets/151769451/d0894e65-56fa-47ac-a269-040643da253a)
+
+
