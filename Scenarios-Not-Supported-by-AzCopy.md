@@ -1,0 +1,30 @@
+# Introducton 
+While AzCopy is a versatile and powerful tool for managing Azure storage data, there are certain scenarios where it may not function as expected or where its use is not recommended, these limitations can help customers avoid unexpected behavior and ensure smooth operation of their data transfer tasks.
+
+## Running Multiple Instances on the Same VM/Machine:
+AzCopy does not support running multiple instances simultaneously on the same virtual machine or physical machine. Attempting to execute multiple instances concurrently may lead to conflicts, resource contention, and potentially data corruption. 
+For example, if two AzCopy instances attempt to write and to the same destination blob simultaneously, it can result in data inconsistency and corruption. 
+
+Let's delve into a scenario to grasp this concept more clearly. Lets say we're executing a copy operation between two containers while simultaneously, on another instance, conducting a similar copy operation between the same two containers. In this scenario, running multiple instances concurrently can lead to unforeseen and possibly problematic behaviors as can be noted below:
+
+The First copy operations succeeds as can be observed
+
+![3](https://github.com/Azure/azure-storage-azcopy/assets/151769451/cc8f7c39-1a97-41e6-b6fa-78a152d2ffd4)
+
+whereas the second copy operation gets failed
+
+
+## Copying from a Blob Actively Being Written to:
+When attempting to copy data from a blob that is actively being written to by another agent, AzCopy may encounter unexpected behavior or fail to complete the transfer successfully. 
+
+To illustrate this scenario further, let's consider a situation where we're performing a sync operation between two containers. At the same time, on a separate instance, a removal operation is being executed on the destination container. This simultaneous modification of the destination container while AzCopy is attempting to synchronize data can lead to conflicts, inconsistencies, or even data loss.
+
+The First sync operation succeeds: 
+
+![1](https://github.com/Azure/azure-storage-azcopy/assets/151769451/bcc6e585-c038-4273-907e-891cd7497c4e)
+
+Whereas, it can be clearly observed the second remove operation completes with errors resulting in inconsistencies:
+
+![2](https://github.com/Azure/azure-storage-azcopy/assets/151769451/d2110185-5d21-4e57-bada-111557849e0e)
+
+ 
