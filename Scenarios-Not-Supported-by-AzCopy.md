@@ -5,13 +5,15 @@ While AzCopy is a versatile and powerful tool for managing Azure storage data, t
 AzCopy does not support running multiple instances simultaneously on the same virtual machine or physical machine. Attempting to execute multiple instances concurrently may lead to conflicts, resource contention, and potentially data corruption. 
 For example, if two AzCopy instances attempt to write and to the same destination blob simultaneously, it can result in data inconsistency and corruption. 
 
-Let's delve into a scenario to grasp this concept more clearly. Lets say we're executing a copy operation between two containers while simultaneously, on another instance, conducting a similar copy operation between the same two containers. In this scenario, running multiple instances concurrently can lead to unforeseen and possibly problematic behaviors as can be noted below:
+Let's delve into a scenario to grasp this concept more clearly. Lets say we're executing a copy operation between two containers while simultaneously, on another instance, conducting a similar copy operation between the different two containers. In this scenario, running multiple instances concurrently can lead to unforeseen and possibly problematic behaviors as can be noted below:
 
 The First copy operations succeeds as can be observed
 
 ![3](https://github.com/Azure/azure-storage-azcopy/assets/151769451/cc8f7c39-1a97-41e6-b6fa-78a152d2ffd4)
 
 whereas the second copy operation gets failed
+
+![5](https://github.com/Azure/azure-storage-azcopy/assets/151769451/f3990132-0f60-406e-a75d-7e76132c2a39)
 
 
 ## Copying from a Blob Actively Being Written to:
