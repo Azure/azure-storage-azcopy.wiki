@@ -28,7 +28,7 @@ azcopy login status [flags]
       --identity-client-id string           Client ID of user-assigned identity.
       --identity-object-id string           Object ID of user-assigned identity. This parameter is deprecated. Please use client id or resource id
       --identity-resource-id string         Resource ID of user-assigned identity.
-      --log-level string                    Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
+      --log-level string                    Define the log verbosity for the log file, available levels: INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
       --login-type string                   Default value is device. Specify the credential type to access Azure Resource, available values are device (Device code workflow), spn (Service Principal), msi (Managed Service Identity), azcli (Azure CLI), pscred (Azure PowerShell), workload (Workload Identity). (default "device")
       --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
       --output-type string                  Format of the command's output. The choices include: text, json. The default value is 'text'. (default "text")
