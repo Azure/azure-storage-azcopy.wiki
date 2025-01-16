@@ -276,7 +276,7 @@ Copy a subset of files modified on or before the given date/time (in ISO8601 for
 
 ```
       --cap-mbps float                      Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped.
-      --log-level string                    Define the log verbosity for the log file, available levels: INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
+      --log-level string                    Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
       --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
       --output-type string                  Format of the command's output. The choices include: text, json. The default value is 'text'. (default "text")
       --skip-version-check                  Do not perform the version check at startup. Intended for automation scenarios & airgapped use.
