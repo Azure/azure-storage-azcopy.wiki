@@ -11,7 +11,7 @@ For uploads, the test data is automatically generated.
 The benchmark command runs the same process as 'copy', except that: 
 
   - Instead of requiring both source and destination parameters, benchmark takes just one. This is the 
-    blob container, Azure Files Share, or ADLS Gen 2 File System that you want to upload to or download from.
+    blob or Data Lake Storage container, or an Azure Files Share that you want to upload to or download from.
 
   - The 'mode' parameter describes whether AzCopy should test uploads to or downloads from given target. Valid values are 'Upload'
     and 'Download'. Default value is 'Upload'.
@@ -26,15 +26,15 @@ The benchmark command runs the same process as 'copy', except that:
   
   - Additional diagnostics are measured and reported.
   
-  - For uploads, the default behaviour is to delete the transferred data at the end of the test run.  For downloads, the data
+  - For uploads, the default behavior is to delete the transferred data at the end of the test run.  For downloads, the data
     is never actually saved locally.
 
 Benchmark mode will automatically tune itself to the number of parallel TCP connections that gives 
 the maximum throughput. It will display that number at the end. To prevent auto-tuning, set the 
 AZCOPY_CONCURRENCY_VALUE environment variable to a specific number of connections. 
 
-All the usual authentication types are supported. However, the most convenient approach for benchmarking upload is typically
-to create an empty container with a SAS token and use SAS authentication. (Download mode requires a set of test data to be
+All the usual authorization types are supported. However, the most convenient approach for benchmarking upload is typically
+to create an empty container with a SAS token and use SAS authorization. (Download mode requires a set of test data to be
 present in the target container.)
   
 
@@ -48,7 +48,7 @@ azcopy bench [destination] [flags]
 ```
 Run an upload benchmark with default parameters (suitable for benchmarking networks up to 1 Gbps):'
 
-   - azcopy bench "https://[account].blob.core.windows.net/[container]?<SAS>"
+   - azcopy bench "https://[account].blob.core.windows.net/[container]?[SAS]"
 
 Run an upload benchmark with a specified block size of 2 MiB and check the length of files after transfer:
 
@@ -60,13 +60,13 @@ Run a benchmark test that uploads 500 files, each 500 MiB in size, with a log le
 
 Run a benchmark test that uploads 100 files, each 2 GiB in size: (suitable for benchmarking on a fast network, e.g. 10 Gbps):'
 
-   - azcopy bench "https://[account].blob.core.windows.net/[container]?<SAS>" --file-count 100 --size-per-file 2G
+   - azcopy bench "https://[account].blob.core.windows.net/[container]?[SAS]" --file-count 100 --size-per-file 2G
 
 Same as above, but use 50,000 files, each 8 MiB in size and compute their MD5 hashes (in the same way that the --put-md5 flag does this
 in the copy command). The purpose of --put-md5 when benchmarking is to test whether MD5 computation affects throughput for the 
 selected file count and size:
 
-   - azcopy bench --mode='Upload' "https://[account].blob.core.windows.net/[container]?<SAS>" --file-count 50000 --size-per-file 8M --put-md5
+   - azcopy bench --mode='Upload' "https://[account].blob.core.windows.net/[container]?[SAS]" --file-count 50000 --size-per-file 8M --put-md5
 
 Run a benchmark test that uploads 1000 files, each 100 KiB in size, and creates folders to divide up the data:
 
@@ -74,7 +74,7 @@ Run a benchmark test that uploads 1000 files, each 100 KiB in size, and creates 
  
 Run a benchmark test that downloads existing files from a target
 
-   - azcopy bench --mode='Download' "https://[account].blob.core.windows.net/[container]?<SAS?"
+   - azcopy bench --mode='Download' "https://[account].blob.core.windows.net/[container]?[SAS]"
 
 Run a download benchmark with the default parameters and cap the transfer rate at 500 Mbps:
 
@@ -82,24 +82,24 @@ Run a download benchmark with the default parameters and cap the transfer rate a
 
 Run an upload that does not delete the transferred files. (These files can then serve as the payload for a download test)
 
-   - azcopy bench "https://[account].blob.core.windows.net/[container]?<SAS>" --file-count 100 --delete-test-data=false
+   - azcopy bench "https://[account].blob.core.windows.net/[container]?[SAS]" --file-count 100 --delete-test-data=false
 
 ```
 
 ### Options
 
 ```
-      --blob-type string         defines the type of blob at the destination. Used to allow benchmarking different blob types. Identical to the same-named parameter in the copy command (default "Detect")
-      --block-size-mb float      use this block size (specified in MiB). Default is automatically calculated based on file size. Decimal fractions are allowed - e.g. 0.25. Identical to the same-named parameter in the copy command
+      --blob-type string         Defines the type of blob at the destination. Used to allow benchmarking different blob types. Identical to the same-named parameter in the copy command (default "Detect")
+      --block-size-mb float      Use this block size (specified in MiB). The default is automatically calculated based on file size. Decimal fractions are allowed - e.g. 0.25. Identical to the same-named parameter in the copy command
       --check-length             Check the length of a file on the destination after the transfer. If there is a mismatch between source and destination, the transfer is marked as failed. (default true)
-      --delete-test-data         if true, the benchmark data will be deleted at the end of the benchmark run.  Set it to false if you want to keep the data at the destination - e.g. to use it for manual tests outside benchmark mode (default true)
-      --file-count uint          number of auto-generated data files to use (default 100)
+      --delete-test-data         If true, then the benchmark data will be deleted at the end of the benchmark run.  Set it to false if you want to keep the data at the destination - e.g. to use it for manual tests outside benchmark mode (default true)
+      --file-count uint          Number of auto-generated data files to use (default 100)
   -h, --help                     help for bench
-      --mode string              Defines if Azcopy should test uploads or downloads from this target. Valid values are 'upload' and 'download'. Defaulted option is 'upload'. (default "upload")
+      --mode string              Defines if AzCopy should test uploads or downloads from this target. Valid values are 'upload' and 'download'. Defaulted option is 'upload'. (default "upload")
       --number-of-folders uint   If larger than 0, create folders to divide up the data.
       --put-blob-size-mb float   Use this size (specified in MiB) as a threshold to determine whether to upload a blob as a single PUT request when uploading to Azure Storage. The default value is automatically calculated based on file size. Decimal fractions are allowed (For example: 0.25).
-      --put-md5                  create an MD5 hash of each file, and save the hash as the Content-MD5 property of the destination blob/file. (By default the hash is NOT created.) Identical to the same-named parameter in the copy command
-      --size-per-file string     size of each auto-generated data file. Must be a number immediately followed by K, M or G. E.g. 12k or 200G (default "250M")
+      --put-md5                  Create an MD5 hash of each file, and save the hash as the Content-MD5 property of the destination blob/file. (By default the hash is NOT created.) Identical to the same-named parameter in the copy command
+      --size-per-file string     Size of each auto-generated data file. Must be a number immediately followed by K, M or G. E.g. 12k or 200G (default "250M")
 ```
 
 ### Options inherited from parent commands
@@ -117,4 +117,4 @@ Run an upload that does not delete the transferred files. (These files can then 
 
 * [azcopy](azcopy)	 - AzCopy is a command line tool that moves data into and out of Azure Storage.
 
-###### Auto generated by spf13/cobra on 7-Feb-2025
+###### Auto generated by spf13/cobra on 10-Feb-2025
