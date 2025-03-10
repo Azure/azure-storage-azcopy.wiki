@@ -15,6 +15,7 @@ azcopy login status [flags]
 ```
       --endpoint   Prints the Microsoft Entra endpoint that is being used in the current session.
   -h, --help       help for status
+      --method     Prints the authorization method used in the current session.
       --tenant     Prints the Microsoft Entra tenant ID that is currently being used in session.
 ```
 
