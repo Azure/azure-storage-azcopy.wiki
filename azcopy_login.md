@@ -4,7 +4,9 @@ Log in to Microsoft Entra ID to access Azure Storage resources.
 
 ### Synopsis
 
-To be authorized to your Azure Storage account, you must assign the **Storage Blob Data Contributor** role to your user account in the context of either the Storage account, parent resource group or parent subscription.
+To be authorized to your Azure Storage account, 
+you must assign the **Storage Blob Data Contributor** role to your user account in the context of either
+the Storage account, parent resource group or parent subscription.
 This command will cache encrypted login information for current user using the OS built-in mechanisms.
 Please refer to the examples for more information.
 
@@ -38,7 +40,8 @@ Log in by using the user-assigned identity of a VM and an Object ID of the servi
 
 Log in by using the user-assigned identity of a VM and a Resource ID of the service identity:
  
-   - azcopy login --identity --identity-resource-id "/subscriptions/<subscriptionId>/resourcegroups/myRG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myID"
+   - azcopy login --identity --identity-resource-id 
+     "/subscriptions/<subscriptionId>/resourcegroups/myRG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myID"
 
 Log in as a service principal by using a client secret:
 Set the environment variable AZCOPY_SPA_CLIENT_SECRET to the client secret for secret based service principal auth.
@@ -65,7 +68,8 @@ Log in using Managed Identity
     To use Client ID, set AZCOPY_MSI_CLIENT_ID.
     To use Resource string, set AZCOPY_MSI_RESOURCE_STRING.
       - azcopy login
-      Upon successful authentication, you will see messages indicating login with identity succeeded and authenticating to the destination using Microsoft Entra ID.
+      Upon successful authentication, you will see messages indicating login 
+      with identity succeeded and authenticating to the destination using Microsoft Entra ID.
 
 Subcommand for login to check the login status of your current session.
 	- azcopy login status 
@@ -75,12 +79,15 @@ Subcommand for login to check the login status of your current session.
 ### Options
 
 ```
-      --aad-endpoint string           The Azure Active Directory endpoint to use. The default (https://login.microsoftonline.com) is correct for the public Azure cloud. Set this parameter when authenticating in a national cloud. Not needed for Managed Service Identity
+      --aad-endpoint string           The Azure Active Directory endpoint to use.
+                                       The default (https://login.microsoftonline.com) is correct for the public Azure cloud. 
+                                       Set this parameter when authenticating in a national cloud. 
+                                       Not needed for Managed Service Identity
       --application-id string         Application ID of user-assigned identity. Required for service principal auth.
-      --certificate-path string       Path to certificate for SPN authentication. Required for certificate-based service principal auth.
+      --certificate-path string       Path to certificate for SPN authentication. 
+                                       Required for certificate-based service principal auth.
   -h, --help                          help for login
       --identity-client-id string     Client ID of user-assigned identity.
-      --identity-object-id string     Object ID of user-assigned identity. This parameter is deprecated. Please use client id or resource id
       --identity-resource-id string   Resource ID of user-assigned identity.
       --login-type string             Default value is device. Specify the credential type to access Azure Resource, available values are device (Device code workflow), spn (Service Principal), msi (Managed Service Identity), azcli (Azure CLI), pscred (Azure PowerShell), workload (Workload Identity). (default "device")
       --tenant-id string              The Azure Active Directory tenant ID to use for OAuth device interactive login.
@@ -89,12 +96,28 @@ Subcommand for login to check the login status of your current session.
 ### Options inherited from parent commands
 
 ```
-      --cap-mbps float                      Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped.
-      --log-level string                    Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
+      --await-continue continue             Used when debugging, to tell AzCopy to await continue on stdin before starting any work. 
+                                             Assists with debugging AzCopy via attach-to-process
+      --await-open open                     Used when debugging, to tell AzCopy to await open on stdin, after scanning but before opening the first file. 
+                                             Assists with testing cases around file modifications between scanning and usage
+      --cap-mbps float                      Caps the transfer rate, in megabits per second. 
+                                             Moment-by-moment throughput might vary slightly from the cap.
+                                             If this option is set to zero, or it is omitted, the throughput isn't capped.
+      --debug-skip-files string             Used when debugging, to tell AzCopy to cancel the job midway.
+                                             List of relative paths to skip in the STE.
+      --log-level string                    Define the log verbosity for the log file, 
+                                             available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses),
+                                             ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
       --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
-      --output-type string                  Format of the command's output. The choices include: text, json. The default value is 'text'. (default "text")
-      --skip-version-check                  Do not perform the version check at startup. Intended for automation scenarios & airgapped use.
-      --trusted-microsoft-suffixes string   Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. Separate multiple entries with semi-colons.
+      --output-type string                  Format of the command's output. The choices include: text, json. 
+                                             The default value is 'text'. (default "text")
+      --skip-version-check                  Do not perform the version check at startup. 
+                                            Intended for automation scenarios & airgapped use.
+      --trusted-microsoft-suffixes string   
+                                            Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  
+                                            The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. 
+                                             Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. 
+                                             Separate multiple entries with semi-colons.
 ```
 
 ### SEE ALSO
@@ -102,4 +125,4 @@ Subcommand for login to check the login status of your current session.
 * [azcopy](azcopy)	 - AzCopy is a command line tool that moves data into and out of Azure Storage.
 * [azcopy login status](azcopy_login_status)	 - Prints if you are currently logged in to your Azure Storage account.
 
-###### Auto generated by spf13/cobra on 8-Jul-2025
+###### Auto generated by spf13/cobra on 6-Aug-2025

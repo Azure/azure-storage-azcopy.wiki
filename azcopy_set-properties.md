@@ -69,35 +69,68 @@ Clear all existing blob-tags of blob:
 
 ```
       --blob-tags string            Set tags on blobs to categorize data in your storage account (separated by '&')
-      --block-blob-tier string      Changes the access tier of the block blobs to the given tier. (default 'None'). Valid options are Hot, Cold, Cool, Archive (default "None")
-      --dry-run                     Prints the file paths that would be affected by this command. This flag does not affect the actual files.
-      --exclude-path string         Exclude these paths when removing. This option does not support wildcard characters (*). Checks relative path prefix. For example: myFolder;myFolder/subDirName/file.pdf
-      --exclude-pattern string      Exclude files where the name matches the pattern list. For example: *.jpg;*.pdf;exactName
-      --from-to string              Optionally specifies the source destination combination. Valid values : BlobNone, FileNone, BlobFSNone
+      --block-blob-tier string      Changes the access tier of the block blobs to the given tier. (default 'None'). 
+                                     Valid options are Hot, Cold, Cool, Archive (default "None")
+      --dry-run                     Prints the file paths that would be affected by this command. 
+                                     This flag does not affect the actual files.
+      --exclude-path string         Exclude these paths when removing. This option does not support wildcard characters (*). Checks relative path prefix. 
+                                     For example: myFolder;myFolder/subDirName/file.pdf
+      --exclude-pattern string      Exclude files where the name matches the pattern list. 
+                                     For example: *.jpg;*.pdf;exactName
+      --from-to string              Optionally specifies the source destination combination. 
+                                     Valid values : BlobNone, FileNone, BlobFSNone
   -h, --help                        help for set-properties
-      --include-path string         Include only these paths when setting property. This option does not support wildcard characters (*). Checks relative path prefix. For example: myFolder;myFolder/subDirName/file.pdf
-      --include-pattern string      Include only files where the name matches the pattern list. For example: *.jpg;*.pdf;exactName
+      --include-path string         Include only these paths when setting property. This option does not support wildcard characters (*). Checks relative path prefix.
+                                      For example: myFolder;myFolder/subDirName/file.pdf
+      --include-pattern string      Include only files where the name matches the pattern list. 
+                                     For example: *.jpg;*.pdf;exactName
       --list-of-files string        Defines the location of text file which has the list of only files to be copied.
-      --metadata string             Set the given location with these key-value pairs (separated by ';') as metadata.
-      --page-blob-tier string       Changes the access tier of the page blobs to the given tier. (default 'None'). Valid options are P10, P15, P20, P30, P4, P40, P50, P6 (default "None")
+      --metadata string             Set the given location with 
+                                     these key-value pairs (separated by ';') as metadata.
+      --page-blob-tier string       Changes the access tier of the page blobs to the given tier. (default 'None'). 
+                                     Valid options are P10, P15, P20, P30, P4, P40, P50, P6 (default "None")
       --recursive                   Look into sub-directories recursively when uploading from local file system.
-      --rehydrate-priority string   Optional flag that sets rehydrate priority for rehydration. Valid values: Standard, High. Default- standard (default "Standard")
-      --trailing-dot string         'Enable' by default to treat file share related operations in a safe manner. Available options: Enable, Disable, AllowToUnsafeDestination. Choose 'Disable' to go back to legacy (potentially unsafe) treatment of trailing dot files where the file service will trim any trailing dots in paths. This can result in potential data corruption if the transfer contains two paths that differ only by a trailing dot (ex: mypath and mypath.). If this flag is set to 'Disable' and AzCopy encounters a trailing dot file, it will warn customers in the scanning log but will not attempt to abort the operation.If the destination does not support trailing dot files (Windows or Blob Storage), AzCopy will fail if the trailing dot file is the root of the transfer and skip any trailing dot paths encountered during enumeration.
+      --rehydrate-priority string   Optional flag that sets rehydrate priority for rehydration. 
+                                     Valid values: Standard, High. Default- standard (default "Standard")
+      --trailing-dot string         'Enable' by default to treat file share related operations in a safe manner. 
+                                     Available options: 
+                                    Enable, Disable, AllowToUnsafeDestination. 
+                                     Choose 'Disable' to go back to legacy (potentially unsafe) treatment of trailing dot files where the file service will trim any trailing dots in paths. 
+                                     This can result in potential data corruption if the transfer contains two paths that differ only by a trailing dot (ex: mypath and mypath.). 
+                                     If this flag is set to 'Disable' and AzCopy encounters a trailing dot file, it will warn customers in the scanning log but will not attempt to abort the operation.
+                                     If the destination does not support trailing dot files (Windows or Blob Storage), 
+                                     AzCopy will fail if the trailing dot file is the root of the transfer and skip any trailing dot paths encountered during enumeration.
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --cap-mbps float                      Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped.
-      --log-level string                    Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
+      --await-continue continue             Used when debugging, to tell AzCopy to await continue on stdin before starting any work. 
+                                             Assists with debugging AzCopy via attach-to-process
+      --await-open open                     Used when debugging, to tell AzCopy to await open on stdin, after scanning but before opening the first file. 
+                                             Assists with testing cases around file modifications between scanning and usage
+      --cap-mbps float                      Caps the transfer rate, in megabits per second. 
+                                             Moment-by-moment throughput might vary slightly from the cap.
+                                             If this option is set to zero, or it is omitted, the throughput isn't capped.
+      --debug-skip-files string             Used when debugging, to tell AzCopy to cancel the job midway.
+                                             List of relative paths to skip in the STE.
+      --log-level string                    Define the log verbosity for the log file, 
+                                             available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses),
+                                             ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
       --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
-      --output-type string                  Format of the command's output. The choices include: text, json. The default value is 'text'. (default "text")
-      --skip-version-check                  Do not perform the version check at startup. Intended for automation scenarios & airgapped use.
-      --trusted-microsoft-suffixes string   Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. Separate multiple entries with semi-colons.
+      --output-type string                  Format of the command's output. The choices include: text, json. 
+                                             The default value is 'text'. (default "text")
+      --skip-version-check                  Do not perform the version check at startup. 
+                                            Intended for automation scenarios & airgapped use.
+      --trusted-microsoft-suffixes string   
+                                            Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  
+                                            The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. 
+                                             Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. 
+                                             Separate multiple entries with semi-colons.
 ```
 
 ### SEE ALSO
 
 * [azcopy](azcopy)	 - AzCopy is a command line tool that moves data into and out of Azure Storage.
 
-###### Auto generated by spf13/cobra on 8-Jul-2025
+###### Auto generated by spf13/cobra on 6-Aug-2025
