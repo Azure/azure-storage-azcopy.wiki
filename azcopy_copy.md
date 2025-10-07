@@ -319,7 +319,7 @@ Copy a subset of files modified on or before the given date/time (in ISO8601 for
       --exclude-regex string                 Exclude all the relative path of the files that align with regular expressions. Separate regular expressions with ';'.
       --follow-symlinks                      False by default. Follow symbolic links when uploading from local file system.
       --force-if-read-only                   False by default. When overwriting an existing file on Windows or Azure Files, force the overwriteto work even if the existing file has its read-only attribute set
-      --from-to string                       Specified to nudge AzCopy when resource detection may not work (e.g. piping/emulator/azure stack); Valid FromTo are pairs of Source-Destination words (e.g. BlobLocal, BlobBlob) that specify the source and destination resource types. All valid FromTos are: BlobBlob, BlobBlobFS, BlobFSBlob, BlobFSBlobFS, BlobFSFile, BlobFSLocal, BlobFile, BlobLocal, BlobPipe, FileBlob, FileBlobFS, FileSMBFileSMB, FileSMBLocal, FileNFSFileNFS, FileNFSFileSMB, FileNFSLocal, FilePipe, FileSMBFileNFS, FileSMBFileSMB, FileSMBLocal, GCPBlob, LocalBlob, LocalBlobFS, LocalFileSMB, LocalFileNFS, LocalFileSMB, PipeBlob, PipeFile, S3Blob
+      --from-to string                       Specified to nudge AzCopy when resource detection may not work (e.g. piping/emulator/azure stack); Valid FromTo are pairs of Source-Destination words (e.g. BlobLocal, BlobBlob) that specify the source and destination resource types. All valid FromTos are: BlobBlob, BlobBlobFS, BlobFSBlob, BlobFSBlobFS, BlobFSFile, BlobFSFile, BlobFSLocal, BlobFile, BlobFile, BlobLocal, BlobPipe, FileBlob, FileBlobFS, FileSMBFileSMB, FileSMBLocal, FileNFSFileNFS, FileNFSFileSMB, FileNFSLocal, FilePipe, FileBlob, FileBlobFS, FileSMBFileNFS, FileSMBFileSMB, FileSMBLocal, FilePipe, GCPBlob, LocalBlob, LocalBlobFS, LocalFileSMB, LocalFileNFS, LocalFileSMB, PipeBlob, PipeFile, PipeFile, S3Blob
       --hardlinks string                     Specifies how hardlinks should be handled. 
                                               This flag is only applicable when downloading from an Azure NFS file share, uploading to an Azure Files NFS share, or performing service-to-service copies involving Azure Files NFS. 
                                              
@@ -365,7 +365,7 @@ Copy a subset of files modified on or before the given date/time (in ISO8601 for
                                                For downloads, you will also need the --backup flag to restore permissions where the new Owner will not be the user running AzCopy.
                                                This flag applies to both files and folders, unless a file-only filter is specified (e.g. include-pattern).
       --preserve-posix-properties            False by default. 'Preserves' property info gleaned from stat or statx into object metadata.
-      --preserve-symlinks                    False by default. If enabled, symlink destinations are preserved as the blob content, ratherthan uploading the file/folder on the other end of the symlink
+      --preserve-symlinks                    Preserve symbolic links when performing copy operations involving NFS resources or blob storages. If enabled, the symlink destination is stored as the blob content instead of uploading the file or folder it points to. This flag is applicable when either the source or destination is an NFS file share. Note: Not supported for Azure Files SMB shares, as symlinks are not supported in those services.
       --put-blob-size-mb float               Use this size (specified in MiB) as a threshold to determine whether to upload a blob as a single PUT request when uploading to Azure Storage.
                                               The default value is automatically calculated based on file size. 
                                               Decimal fractions are allowed (For example: 0.25).
@@ -405,6 +405,7 @@ Copy a subset of files modified on or before the given date/time (in ISO8601 for
       --cap-mbps float                      Caps the transfer rate, in megabits per second. 
                                              Moment-by-moment throughput might vary slightly from the cap.
                                              If this option is set to zero, or it is omitted, the throughput isn't capped.
+      --check-version                       Check if a newer AzCopy version is available.
       --debug-skip-files string             Used when debugging, to tell AzCopy to cancel the job midway.
                                              List of relative paths to skip in the STE.
       --log-level string                    Define the log verbosity for the log file, 
@@ -413,8 +414,6 @@ Copy a subset of files modified on or before the given date/time (in ISO8601 for
       --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
       --output-type string                  Format of the command's output. The choices include: text, json. 
                                              The default value is 'text'. (default "text")
-      --skip-version-check                  Do not perform the version check at startup. 
-                                            Intended for automation scenarios & airgapped use.
       --trusted-microsoft-suffixes string   
                                             Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  
                                             The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. 
@@ -426,4 +425,4 @@ Copy a subset of files modified on or before the given date/time (in ISO8601 for
 
 * [azcopy](azcopy)	 - AzCopy is a command line tool that moves data into and out of Azure Storage.
 
-###### Auto generated by spf13/cobra on 8-Sep-2025
+###### Auto generated by spf13/cobra on 7-Oct-2025
