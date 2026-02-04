@@ -1,8 +1,8 @@
-## azcopy login
+# azcopy login
 
 Log in to Microsoft Entra ID to access Azure Storage resources.
 
-### Synopsis
+## Synopsis
 
 To be authorized to your Azure Storage account, 
 you must assign the **Storage Blob Data Contributor** role to your user account in the context of either
@@ -12,13 +12,15 @@ Please refer to the examples for more information.
 
 If you set an environment variable by using the command line, that variable will be readable in your command line history. Consider clearing variables that contain credentials from your command line history.  To keep variables from appearing in your history, you can use a script to prompt the user for their credentials, and to set the environment variable.
 
-```
-azcopy login [flags]
+## Usage
+
+```bash
+azcopy login
 ```
 
-### Examples
+## Examples
 
-```
+```bash
 Log in interactively with default Microsoft Entra tenant ID set to common:
 - azcopy login
 
@@ -76,52 +78,45 @@ Subcommand for login to check the login status of your current session.
 
 ```
 
-### Options
 
-```
-      --aad-endpoint string           The Azure Active Directory endpoint to use.
-                                       The default (https://login.microsoftonline.com) is correct for the public Azure cloud. 
-                                       Set this parameter when authenticating in a national cloud. 
-                                       Not needed for Managed Service Identity
-      --application-id string         Application ID of user-assigned identity. Required for service principal auth.
-      --certificate-path string       Path to certificate for SPN authentication. 
-                                       Required for certificate-based service principal auth.
-  -h, --help                          help for login
-      --identity-client-id string     Client ID of user-assigned identity.
-      --identity-resource-id string   Resource ID of user-assigned identity.
-      --login-type string             Default value is device. Specify the credential type to access Azure Resource, available values are device (Device code workflow), spn (Service Principal), msi (Managed Service Identity), azcli (Azure CLI), pscred (Azure PowerShell), workload (Workload Identity). (default "device")
-      --tenant-id string              The Azure Active Directory tenant ID to use for OAuth device interactive login.
-```
+## Options
 
-### Options inherited from parent commands
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--aad-endpoint` | string | `` | The Azure Active Directory endpoint to use. The default (https://login.microsoftonline.com) is correct for the public Azure cloud. Set this parameter when authenticating in a national cloud. Not needed for Managed Service Identity |
+| `--application-id` | string | `` | Application ID of user-assigned identity. Required for service principal auth. |
+| `--certificate-path` | string | `` | Path to certificate for SPN authentication. Required for certificate-based service principal auth. |
+| `--identity-client-id` | string | `` | Client ID of user-assigned identity. |
+| `--identity-resource-id` | string | `` | Resource ID of user-assigned identity. |
+| `--login-type` | string | `device` | Default value is device. Specify the credential type to access Azure Resource, available values are device (Device code workflow), spn (Service Principal), msi (Managed Service Identity), azcli (Azure CLI), pscred (Azure PowerShell), workload (Workload Identity). |
+| `--tenant-id` | string | `` | The Azure Active Directory tenant ID to use for OAuth device interactive login. |
 
-```
-      --await-continue continue             Used when debugging, to tell AzCopy to await continue on stdin before starting any work. 
-                                             Assists with debugging AzCopy via attach-to-process
-      --await-open open                     Used when debugging, to tell AzCopy to await open on stdin, after scanning but before opening the first file. 
-                                             Assists with testing cases around file modifications between scanning and usage
-      --cap-mbps float                      Caps the transfer rate, in megabits per second. 
-                                             Moment-by-moment throughput might vary slightly from the cap.
-                                             If this option is set to zero, or it is omitted, the throughput isn't capped.
-      --check-version                       Check if a newer AzCopy version is available.
-      --debug-skip-files string             Used when debugging, to tell AzCopy to cancel the job midway.
-                                             List of relative paths to skip in the STE.
-      --log-level string                    Define the log verbosity for the log file, 
-                                             available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses),
-                                             ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
-      --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
-      --output-type string                  Format of the command's output. The choices include: text, json. 
-                                             The default value is 'text'. (default "text")
-      --trusted-microsoft-suffixes string   
-                                            Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  
-                                            The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. 
-                                             Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. 
-                                             Separate multiple entries with semi-colons.
-```
 
-### SEE ALSO
+## Global Options
 
-* [azcopy](azcopy)	 - AzCopy is a command line tool that moves data into and out of Azure Storage.
-* [azcopy login status](azcopy_login_status)	 - Prints if you are currently logged in to your Azure Storage account.
+These options are inherited from parent commands.
 
-###### Auto generated by spf13/cobra on 13-Jan-2026
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--await-continue` | bool | `false` | Used when debugging, to tell AzCopy to await `continue` on stdin before starting any work. Assists with debugging AzCopy via attach-to-process |
+| `--await-open` | bool | `false` | Used when debugging, to tell AzCopy to await `open` on stdin, after scanning but before opening the first file. Assists with testing cases around file modifications between scanning and usage |
+| `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
+| `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
+| `--debug-skip-files` | string | `` | Used when debugging, to tell AzCopy to cancel the job midway. List of relative paths to skip in the STE. |
+| `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |
+| `--output-level` | string | `default` | Define the output verbosity. Available levels: essential, quiet. |
+| `--output-type` | string | `text` | Format of the command's output. The choices include: text, json. The default value is 'text'. |
+| `--trusted-microsoft-suffixes` | string | `` | Specifies additional domain suffixes where Azure Active Directory login tokens may be sent. The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. Separate multiple entries with semi-colons. |
+
+
+## Subcommands
+
+| Command | Description |
+|---------|-------------|
+| [azcopy login status](azcopy_login_status) | Prints if you are currently logged in to your Azure Storage account. |
+
+
+---
+
+**Parent command:** [azcopy](azcopy)
+

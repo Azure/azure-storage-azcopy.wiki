@@ -1,8 +1,8 @@
-## azcopy bench
+# azcopy bench
 
 Performs a performance benchmark
 
-### Synopsis
+## Synopsis
 
 
 Runs a performance benchmark by uploading or downloading test data to or from a specified destination. 
@@ -39,13 +39,15 @@ present in the target container.)
   
 
 
-```
-azcopy bench [destination] [flags]
+## Usage
+
+```bash
+azcopy bench [destination]
 ```
 
-### Examples
+## Examples
 
-```
+```bash
 
 Run an upload benchmark with default parameters (suitable for benchmarking networks up to 1 Gbps):
 
@@ -93,64 +95,42 @@ Run an upload that does not delete the transferred files.
 
 ```
 
-### Options
 
-```
-      -- put-md5                 Create an MD5 hash of each file, and save the hash as the Content-MD5 property of the destination blob/file. 
-                                  (By default the hash is NOT created.) 
-                                  Identical to the same-named parameter in the copy command
-      --blob-type string         Defines the type of blob at the destination. 
-                                  Used to allow benchmarking different blob types. 
-                                 Identical to the same-named parameter in the copy command (default "Detect")
-      --block-size-mb float      Use this block size (specified in MiB). The default is automatically calculated based on file size.
-                                  Decimal fractions are allowed - e.g. 0.25. 
-                                 Identical to the same-named parameter in the copy command
-      --check-length             Check the length of a file on the destination after the transfer. 
-                                  If there is a mismatch between source and destination, the transfer is marked as failed. (default true)
-      --delete-test-data         If true, then the benchmark data will be deleted at the end of the benchmark run.  
-                                 Set it to false if you want to keep the data at the destination - 
-                                  e.g. to use it for manual tests outside benchmark mode (default true)
-      --file-count uint          Number of auto-generated data files to use (default 100)
-  -h, --help                     help for bench
-      --mode string              Defines if AzCopy should test uploads or downloads from this target. 
-                                  Valid values are 'upload' and 'download'. Defaulted option is 'upload'. (default "upload")
-      --number-of-folders uint   If larger than 0, create folders to divide up the data.
-      --put-blob-size-mb float   Use this size (specified in MiB) as a threshold to determine whether to upload a blob as
-                                  a single PUT request when uploading to Azure Storage. 
-                                 The default value is automatically calculated based on file size. 
-                                 Decimal fractions are allowed (For example: 0.25).
-      --size-per-file string     Size of each auto-generated data file. 
-                                 Must be a number immediately followed by K, M or G. E.g. 12k or 200G (default "250M")
-```
+## Options
 
-### Options inherited from parent commands
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--blob-type` | string | `Detect` | Defines the type of blob at the destination. Used to allow benchmarking different blob types. Identical to the same-named parameter in the copy command |
+| `--block-size-mb` | float64 | `0` | Use this block size (specified in MiB). The default is automatically calculated based on file size. Decimal fractions are allowed - e.g. 0.25. Identical to the same-named parameter in the copy command |
+| `--check-length` | bool | `true` | Check the length of a file on the destination after the transfer. If there is a mismatch between source and destination, the transfer is marked as failed. |
+| `--delete-test-data` | bool | `true` | If true, then the benchmark data will be deleted at the end of the benchmark run. Set it to false if you want to keep the data at the destination - e.g. to use it for manual tests outside benchmark mode |
+| `--file-count` | uint | `100` | Number of auto-generated data files to use |
+| `--mode` | string | `upload` | Defines if AzCopy should test uploads or downloads from this target. Valid values are 'upload' and 'download'. Defaulted option is 'upload'. |
+| `--number-of-folders` | uint | `0` | If larger than 0, create folders to divide up the data. |
+| `--put-blob-size-mb` | float64 | `0` | Use this size (specified in MiB) as a threshold to determine whether to upload a blob as a single PUT request when uploading to Azure Storage. The default value is automatically calculated based on file size. Decimal fractions are allowed (For example: 0.25). |
+| `--put-md5` | bool | `false` | Create an MD5 hash of each file, and save the hash as the Content-MD5 property of the destination blob/file. (By default the hash is NOT created.) Identical to the same-named parameter in the copy command |
+| `--size-per-file` | string | `250M` | Size of each auto-generated data file. Must be a number immediately followed by K, M or G. E.g. 12k or 200G |
 
-```
-      --await-continue continue             Used when debugging, to tell AzCopy to await continue on stdin before starting any work. 
-                                             Assists with debugging AzCopy via attach-to-process
-      --await-open open                     Used when debugging, to tell AzCopy to await open on stdin, after scanning but before opening the first file. 
-                                             Assists with testing cases around file modifications between scanning and usage
-      --cap-mbps float                      Caps the transfer rate, in megabits per second. 
-                                             Moment-by-moment throughput might vary slightly from the cap.
-                                             If this option is set to zero, or it is omitted, the throughput isn't capped.
-      --check-version                       Check if a newer AzCopy version is available.
-      --debug-skip-files string             Used when debugging, to tell AzCopy to cancel the job midway.
-                                             List of relative paths to skip in the STE.
-      --log-level string                    Define the log verbosity for the log file, 
-                                             available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses),
-                                             ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
-      --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
-      --output-type string                  Format of the command's output. The choices include: text, json. 
-                                             The default value is 'text'. (default "text")
-      --trusted-microsoft-suffixes string   
-                                            Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  
-                                            The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. 
-                                             Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. 
-                                             Separate multiple entries with semi-colons.
-```
 
-### SEE ALSO
+## Global Options
 
-* [azcopy](azcopy)	 - AzCopy is a command line tool that moves data into and out of Azure Storage.
+These options are inherited from parent commands.
 
-###### Auto generated by spf13/cobra on 13-Jan-2026
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--await-continue` | bool | `false` | Used when debugging, to tell AzCopy to await `continue` on stdin before starting any work. Assists with debugging AzCopy via attach-to-process |
+| `--await-open` | bool | `false` | Used when debugging, to tell AzCopy to await `open` on stdin, after scanning but before opening the first file. Assists with testing cases around file modifications between scanning and usage |
+| `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
+| `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
+| `--debug-skip-files` | string | `` | Used when debugging, to tell AzCopy to cancel the job midway. List of relative paths to skip in the STE. |
+| `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |
+| `--output-level` | string | `default` | Define the output verbosity. Available levels: essential, quiet. |
+| `--output-type` | string | `text` | Format of the command's output. The choices include: text, json. The default value is 'text'. |
+| `--trusted-microsoft-suffixes` | string | `` | Specifies additional domain suffixes where Azure Active Directory login tokens may be sent. The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. Separate multiple entries with semi-colons. |
+
+
+
+---
+
+**Parent command:** [azcopy](azcopy)
+

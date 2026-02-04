@@ -1,18 +1,20 @@
-## azcopy remove
+# azcopy remove
 
 Delete blobs or files from an Azure storage account
 
-### Synopsis
+## Synopsis
 
 "Delete blobs or files from an Azure storage account"
 
-```
-azcopy remove [resourceURL] [flags]
+## Usage
+
+```bash
+azcopy remove [resourceURL]
 ```
 
-### Examples
+## Examples
 
-```
+```bash
 
 Remove a single blob by using a SAS token:
 
@@ -62,91 +64,49 @@ Remove a single directory from a Blob Storage account that has a hierarchical na
 
 ```
 
-### Options
 
-```
-      --cpk-by-name string        Client provided key by name let clients making requests against Azure Blob storage 
-                                   an option to provide an encryption key on a per-request basis. 
-                                   Provided key name will be fetched from Azure Key Vault and will be used to encrypt the data.
-      --cpk-by-value              False by default. 
-                                   Client provided key by name let clients making requests against 
-                                   Azure Blob storage an option to provide an encryption key on a per-request basis. 
-                                   Provided key and its hash will be fetched from environment variables CPK_ENCRYPTION_KEY and CPK_ENCRYPTION_KEY_SHA256 must be set).
-      --delete-snapshots string   By default, the delete operation fails if a blob has snapshots. 
-                                   Specify 'include' to remove the root blob and all its snapshots; 
-                                   alternatively specify 'only' to remove only the snapshots but keep the root blob.
-      --dry-run                   False by default. Prints the path files that would be removed by the command. 
-                                   This flag does not trigger the removal of the files.
-      --exclude-path string       Exclude these paths when removing. This option does not support wildcard characters (*). 
-                                   Checks relative path prefix (For example: myFolder;myFolder/subDirName/file.pdf).
-      --exclude-pattern string    Exclude files where the name matches the pattern list. 
-                                   For example: *.jpg;*.pdf;exactName
-      --force-if-read-only        False by default. 
-                                   When deleting an Azure Files file or folder, force the deletion to work even if the existing object is has its read-only attribute set
-      --from-to string            Optionally specifies the source destination combination. 
-                                   For Example: BlobTrash, FileTrash, BlobFSTrash
-  -h, --help                      help for remove
-      --include-after string      Include only those files modified on or after the given date/time. 
-                                   The value should be in ISO8601 format. 
-                                   If no timezone is specified, the value is assumed to be in the local timezone of the machine running AzCopy. 
-                                   E.g. '2020-08-19T15:04:00Z' for a UTC time, or '2020-08-19' for midnight (00:00) in the local timezone. 
-                                   As of AzCopy 10.5, this flag applies only to files, not folders, so folder properties won't be copied when using this flag with --preserve-info or --preserve-permissions.
-      --include-before string     Include only those files modified before or on the given date/time. 
-                                   The value should be in ISO8601 format. 
-                                   If no timezone is specified, the value is assumed to be in the local timezone of the machine running AzCopy. 
-                                   E.g. '2020-08-19T15:04:00Z' for a UTC time, or '2020-08-19' for midnight (00:00) in the local timezone. 
-                                   As of AzCopy 10.7, this flag applies only to files, not folders, so folder properties won't be copied when using this flag with --preserve-info or --preserve-permissions.
-      --include-path string       Include only these paths when removing. 
-                                   This option does not support wildcard characters (*). 
-                                   Checks relative path prefix. For example: myFolder;myFolder/subDirName/file.pdf
-      --include-pattern string    Include only files where the name matches the pattern list.
-                                    For example: *.jpg;*.pdf;exactName
-      --list-of-files string      Defines the location of a text file which contains the list of files and directories to be deleted. 
-                                   The relative paths should be delimited by line breaks, and the paths should NOT be URL-encoded.
-      --list-of-versions string   Specifies a text file where each version id is listed on a separate line. 
-                                   Ensure that the source must point to a single blob and all the version ids specified in the file using this flag must belong to the source blob only. 
-                                   Specified version ids of the given blob will get deleted from Azure Storage.
-      --permanent-delete string   This is a preview feature that PERMANENTLY deletes soft-deleted snapshots/versions. 
-                                   Possible values include 
-                                   None, Snapshots, Versions, SnapshotsAndVersions. 
-                                   Default is 'none'. (default "none")
-      --recursive                 False by default. Look into sub-directories recursively when syncing between directories.
-      --trailing-dot string       'Enable' by default to treat file share related operations in a safe manner. 
-                                   Available options: Enable, Disable, AllowToUnsafeDestination. 
-                                   Choose 'Disable' to go back to legacy (potentially unsafe) treatment of trailing dot files where the file service will trim any trailing dots in paths. 
-                                   This can result in potential data corruption if the transfer contains two paths that differ only by a trailing dot (ex: mypath and mypath.). 
-                                   If this flag is set to 'Disable' and AzCopy encounters a trailing dot file, it will warn customers in the scanning log but will not attempt to abort the operation.
-                                   If the destination does not support trailing dot files (Windows or Blob Storage), AzCopy will fail if the trailing dot file is the root of the transfer and skip any trailing dot paths encountered during enumeration.
-```
+## Options
 
-### Options inherited from parent commands
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--cpk-by-name` | string | `` | Client provided key by name let clients making requests against Azure Blob storage an option to provide an encryption key on a per-request basis. Provided key name will be fetched from Azure Key Vault and will be used to encrypt the data. |
+| `--cpk-by-value` | bool | `false` | False by default. Client provided key by name let clients making requests against Azure Blob storage an option to provide an encryption key on a per-request basis. Provided key and its hash will be fetched from environment variables CPK_ENCRYPTION_KEY and CPK_ENCRYPTION_KEY_SHA256 must be set). |
+| `--delete-snapshots` | string | `` | By default, the delete operation fails if a blob has snapshots. Specify 'include' to remove the root blob and all its snapshots; alternatively specify 'only' to remove only the snapshots but keep the root blob. |
+| `--dry-run` | bool | `false` | False by default. Prints the path files that would be removed by the command. This flag does not trigger the removal of the files. |
+| `--exclude-path` | string | `` | Exclude these paths when removing. This option does not support wildcard characters (*). Checks relative path prefix (For example: myFolder;myFolder/subDirName/file.pdf). |
+| `--exclude-pattern` | string | `` | Exclude files where the name matches the pattern list. For example: *.jpg;*.pdf;exactName |
+| `--force-if-read-only` | bool | `false` | False by default. When deleting an Azure Files file or folder, force the deletion to work even if the existing object is has its read-only attribute set |
+| `--from-to` | string | `` | Optionally specifies the source destination combination. For Example: BlobTrash, FileTrash, BlobFSTrash |
+| `--include-after` | string | `` | Include only those files modified on or after the given date/time. The value should be in ISO8601 format. If no timezone is specified, the value is assumed to be in the local timezone of the machine running AzCopy. E.g. '2020-08-19T15:04:00Z' for a UTC time, or '2020-08-19' for midnight (00:00) in the local timezone. As of AzCopy 10.5, this flag applies only to files, not folders, so folder properties won't be copied when using this flag with --preserve-info or --preserve-permissions. |
+| `--include-before` | string | `` | Include only those files modified before or on the given date/time. The value should be in ISO8601 format. If no timezone is specified, the value is assumed to be in the local timezone of the machine running AzCopy. E.g. '2020-08-19T15:04:00Z' for a UTC time, or '2020-08-19' for midnight (00:00) in the local timezone. As of AzCopy 10.7, this flag applies only to files, not folders, so folder properties won't be copied when using this flag with --preserve-info or --preserve-permissions. |
+| `--include-path` | string | `` | Include only these paths when removing. This option does not support wildcard characters (*). Checks relative path prefix. For example: myFolder;myFolder/subDirName/file.pdf |
+| `--include-pattern` | string | `` | Include only files where the name matches the pattern list. For example: *.jpg;*.pdf;exactName |
+| `--list-of-files` | string | `` | Defines the location of a text file which contains the list of files and directories to be deleted. The relative paths should be delimited by line breaks, and the paths should NOT be URL-encoded. |
+| `--list-of-versions` | string | `` | Specifies a text file where each version id is listed on a separate line. Ensure that the source must point to a single blob and all the version ids specified in the file using this flag must belong to the source blob only. Specified version ids of the given blob will get deleted from Azure Storage. |
+| `--permanent-delete` | string | `none` | This is a preview feature that PERMANENTLY deletes soft-deleted snapshots/versions. Possible values include None, Snapshots, Versions, SnapshotsAndVersions. Default is 'none'. |
+| `--recursive` | bool | `false` | False by default. Look into sub-directories recursively when syncing between directories. |
+| `--trailing-dot` | string | `` | 'Enable' by default to treat file share related operations in a safe manner. Available options: Enable, Disable, AllowToUnsafeDestination. Choose 'Disable' to go back to legacy (potentially unsafe) treatment of trailing dot files where the file service will trim any trailing dots in paths. This can result in potential data corruption if the transfer contains two paths that differ only by a trailing dot (ex: mypath and mypath.). If this flag is set to 'Disable' and AzCopy encounters a trailing dot file, it will warn customers in the scanning log but will not attempt to abort the operation. If the destination does not support trailing dot files (Windows or Blob Storage), AzCopy will fail if the trailing dot file is the root of the transfer and skip any trailing dot paths encountered during enumeration. |
 
-```
-      --await-continue continue             Used when debugging, to tell AzCopy to await continue on stdin before starting any work. 
-                                             Assists with debugging AzCopy via attach-to-process
-      --await-open open                     Used when debugging, to tell AzCopy to await open on stdin, after scanning but before opening the first file. 
-                                             Assists with testing cases around file modifications between scanning and usage
-      --cap-mbps float                      Caps the transfer rate, in megabits per second. 
-                                             Moment-by-moment throughput might vary slightly from the cap.
-                                             If this option is set to zero, or it is omitted, the throughput isn't capped.
-      --check-version                       Check if a newer AzCopy version is available.
-      --debug-skip-files string             Used when debugging, to tell AzCopy to cancel the job midway.
-                                             List of relative paths to skip in the STE.
-      --log-level string                    Define the log verbosity for the log file, 
-                                             available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses),
-                                             ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). (default "INFO")
-      --output-level string                 Define the output verbosity. Available levels: essential, quiet. (default "default")
-      --output-type string                  Format of the command's output. The choices include: text, json. 
-                                             The default value is 'text'. (default "text")
-      --trusted-microsoft-suffixes string   
-                                            Specifies additional domain suffixes where Azure Active Directory login tokens may be sent.  
-                                            The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. 
-                                             Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. 
-                                             Separate multiple entries with semi-colons.
-```
 
-### SEE ALSO
+## Global Options
 
-* [azcopy](azcopy)	 - AzCopy is a command line tool that moves data into and out of Azure Storage.
+These options are inherited from parent commands.
 
-###### Auto generated by spf13/cobra on 13-Jan-2026
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--await-continue` | bool | `false` | Used when debugging, to tell AzCopy to await `continue` on stdin before starting any work. Assists with debugging AzCopy via attach-to-process |
+| `--await-open` | bool | `false` | Used when debugging, to tell AzCopy to await `open` on stdin, after scanning but before opening the first file. Assists with testing cases around file modifications between scanning and usage |
+| `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
+| `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
+| `--debug-skip-files` | string | `` | Used when debugging, to tell AzCopy to cancel the job midway. List of relative paths to skip in the STE. |
+| `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |
+| `--output-level` | string | `default` | Define the output verbosity. Available levels: essential, quiet. |
+| `--output-type` | string | `text` | Format of the command's output. The choices include: text, json. The default value is 'text'. |
+| `--trusted-microsoft-suffixes` | string | `` | Specifies additional domain suffixes where Azure Active Directory login tokens may be sent. The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. Separate multiple entries with semi-colons. |
+
+
+
+---
+
+**Parent command:** [azcopy](azcopy)
+
