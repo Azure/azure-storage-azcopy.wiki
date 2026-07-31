@@ -121,7 +121,7 @@ but those matching the exclude patterns are ignored.
 | `--follow-symlinks` | bool | `false` | Follow symbolic links when uploading from local file system.This flag is applicable only if destination is an NFS file share. Note: This flag is not supported for Azure Files SMB shares or Blob storage in case of sync |
 | `--force-if-read-only` | bool | `false` | False by default. When overwriting an existing file on Windows or Azure Files, force the overwrite to work even if theexisting file has its read-only attribute set. |
 | `--from-to` | string | `` | Source-to-destination combination. Required for NFS transfers; optional for SMB.Examples: LocalBlob, BlobLocal, LocalFileSMB, FileSMBLocal, BlobFile, FileBlob, LocaFileNFS, FileNFSLocal, FileNFSFileNFS, etc. |
-| `--hardlinks` | string | `follow` | Follow by default. Preserve hardlinks for NFS resources. This flag is only applicable when the source is Azure NFS file share or the destination is NFS file share. Available options: skip, preserve, follow (default 'follow'). |
+| `--hardlinks` | string | `follow` | Specifies how hardlinks should be handled. This flag is only applicable when downloading from an Azure NFS file share, uploading to an Azure Files NFS share, or performing service-to-service copies involving Azure Files NFS. The supported options are 'follow' (default), 'skip' and 'preserve'. 'follow' means that the hardlinked files are transferred as separate files. 'skip' means that all the hardlinked files are skipped. 'preserve' means that hardlink relationships are maintained at the destination where supported. Note: When using 'preserve', the source and destination must be on a file system that supports hardlinks. Behavior may differ based on the transfer direction. For uploads or service-to-service transfers (Azure Files NFS as destination), out-of-scope hardlinks are preserved since file updates occur in place. For downloads (local filesystem as destination), out-of-scope hardlinks may be broken due to the default temp-file and rename behavior. |
 | `--hash-meta-dir` | string | `` | When using `--local-hash-storage-mode=HiddenFiles` you can specify an alternate directory to store hash metadata files in (as opposed to next to the related files in the source) |
 | `--include-attributes` | string | `` | (Windows only) Include only files whose attributes match the attribute list. For example: A;S;R |
 | `--include-directory-stub` | bool | `false` | False by default, includes blobs with the hdi_isfolder metadata in the transfer. |
@@ -149,11 +149,8 @@ These options are inherited from parent commands.
 
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
-| `--await-continue` | bool | `false` | Used when debugging, to tell AzCopy to await `continue` on stdin before starting any work. Assists with debugging AzCopy via attach-to-process |
-| `--await-open` | bool | `false` | Used when debugging, to tell AzCopy to await `open` on stdin, after scanning but before opening the first file. Assists with testing cases around file modifications between scanning and usage |
 | `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
 | `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
-| `--debug-skip-files` | string | `` | Used when debugging, to tell AzCopy to cancel the job midway. List of relative paths to skip in the STE. |
 | `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |
 | `--output-level` | string | `default` | Define the output verbosity. Available levels: essential, quiet. |
 | `--output-type` | string | `text` | Format of the command's output. The choices include: text, json. The default value is 'text'. |

@@ -4,7 +4,7 @@ AzCopy is a command line tool that moves data into and out of Azure Storage.
 
 ## Synopsis
 
-AzCopy 10.32.6
+AzCopy 10.33.0-beta
 Project URL: github.com/Azure/azure-storage-azcopy
 
 AzCopy is a command line tool that moves data into and out of Azure Storage.
@@ -24,11 +24,8 @@ azcopy [flags]
 
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
-| `--await-continue` | bool | `false` | Used when debugging, to tell AzCopy to await `continue` on stdin before starting any work. Assists with debugging AzCopy via attach-to-process |
-| `--await-open` | bool | `false` | Used when debugging, to tell AzCopy to await `open` on stdin, after scanning but before opening the first file. Assists with testing cases around file modifications between scanning and usage |
 | `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
 | `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
-| `--debug-skip-files` | string | `` | Used when debugging, to tell AzCopy to cancel the job midway. List of relative paths to skip in the STE. |
 | `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |
 | `--output-level` | string | `default` | Define the output verbosity. Available levels: essential, quiet. |
 | `--output-type` | string | `text` | Format of the command's output. The choices include: text, json. The default value is 'text'. |

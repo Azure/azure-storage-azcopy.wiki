@@ -30,12 +30,9 @@ These options are inherited from parent commands.
 |------|------|---------|-------------|
 | `--aad-endpoint` | string | `` | The Azure Active Directory endpoint to use. The default (https://login.microsoftonline.com) is correct for the public Azure cloud. Set this parameter when authenticating in a national cloud. Not needed for Managed Service Identity |
 | `--application-id` | string | `` | Application ID of user-assigned identity. Required for service principal auth. |
-| `--await-continue` | bool | `false` | Used when debugging, to tell AzCopy to await `continue` on stdin before starting any work. Assists with debugging AzCopy via attach-to-process |
-| `--await-open` | bool | `false` | Used when debugging, to tell AzCopy to await `open` on stdin, after scanning but before opening the first file. Assists with testing cases around file modifications between scanning and usage |
 | `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
 | `--certificate-path` | string | `` | Path to certificate for SPN authentication. Required for certificate-based service principal auth. |
 | `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
-| `--debug-skip-files` | string | `` | Used when debugging, to tell AzCopy to cancel the job midway. List of relative paths to skip in the STE. |
 | `--identity-client-id` | string | `` | Client ID of user-assigned identity. |
 | `--identity-resource-id` | string | `` | Resource ID of user-assigned identity. |
 | `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |
