@@ -33,6 +33,7 @@ These options are inherited from parent commands.
 | `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
 | `--certificate-path` | string | `` | Path to certificate for SPN authentication. Required for certificate-based service principal auth. |
 | `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
+| `--disable-telemetry` | bool | `false` | Opt out of sending usage telemetry, including Azure Storage account names and pseudonymous installation and job identifiers. |
 | `--identity-client-id` | string | `` | Client ID of user-assigned identity. |
 | `--identity-resource-id` | string | `` | Resource ID of user-assigned identity. |
 | `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |

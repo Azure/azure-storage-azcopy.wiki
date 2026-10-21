@@ -4,7 +4,7 @@ AzCopy is a command line tool that moves data into and out of Azure Storage.
 
 ## Synopsis
 
-AzCopy 10.32.8
+AzCopy 10.34.0
 Project URL: github.com/Azure/azure-storage-azcopy
 
 AzCopy is a command line tool that moves data into and out of Azure Storage.
@@ -26,6 +26,7 @@ azcopy [flags]
 |------|------|---------|-------------|
 | `--cap-mbps` | float64 | `0` | Caps the transfer rate, in megabits per second. Moment-by-moment throughput might vary slightly from the cap. If this option is set to zero, or it is omitted, the throughput isn't capped. |
 | `--check-version` | bool | `false` | Check if a newer AzCopy version is available. |
+| `--disable-telemetry` | bool | `false` | Opt out of sending usage telemetry, including Azure Storage account names and pseudonymous installation and job identifiers. |
 | `--log-level` | string | `INFO` | Define the log verbosity for the log file, available levels: DEBUG(detailed trace), INFO(all requests/responses), WARNING(slow responses), ERROR(only failed requests), and NONE(no output logs). (default 'INFO'). |
 | `--output-level` | string | `default` | Define the output verbosity. Available levels: essential, quiet. |
 | `--output-type` | string | `text` | Format of the command's output. The choices include: text, json. The default value is 'text'. |
