@@ -41,7 +41,7 @@ These options are inherited from parent commands.
 | `--output-level` | string | `default` | Define the output verbosity. Available levels: essential, quiet. |
 | `--output-type` | string | `text` | Format of the command's output. The choices include: text, json. The default value is 'text'. |
 | `--tenant-id` | string | `` | The Azure Active Directory tenant ID to use for OAuth device interactive login. |
-| `--trusted-microsoft-suffixes` | string | `` | Specifies additional domain suffixes where Azure Active Directory login tokens may be sent. The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net'. Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. Separate multiple entries with semi-colons. |
+| `--trusted-microsoft-suffixes` | string | `` | Specifies additional domain suffixes where Azure Active Directory login tokens may be sent. The default is '*.core.windows.net;*.core.chinacloudapi.cn;*.core.cloudapi.de;*.core.usgovcloudapi.net;*.storage.azure.net;*.core.sovcloud-api.fr;*.core.sovcloud-api.sg;*.core.sovcloud-api.de'. Any listed here are added to the default. For security, you should only put Microsoft Azure domains here. Separate multiple entries with semi-colons. |
 
 
 
