@@ -4,7 +4,7 @@ AzCopy is a command line tool that moves data into and out of Azure Storage.
 
 ## Synopsis
 
-AzCopy 10.34.2
+AzCopy 10.34.3
 Project URL: github.com/Azure/azure-storage-azcopy
 
 AzCopy is a command line tool that moves data into and out of Azure Storage.
